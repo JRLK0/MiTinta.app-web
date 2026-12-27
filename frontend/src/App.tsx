@@ -161,41 +161,59 @@ function AuthScreen({ onBack, initialMessage = '' }: { onBack: () => void; initi
     setMessageIsSuccess(false)
   })
 
+  function switchMode(register: boolean) {
+    if (busy || openingGoogle || register === createAccount) return
+    setCreateAccount(register)
+    setMessage('')
+    setMessageIsSuccess(false)
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault()
     if (busy || openingGoogle) return
     setBusy(true)
     setMessage('')
     setMessageIsSuccess(false)
-    const result = createAccount
-      ? await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: `${window.location.origin}${appUrl(readView(window.location.search))}` },
-        })
-      : await supabase.auth.signInWithPassword({ email, password })
-    setBusy(false)
-    if (result.error) setMessage(result.error.message)
-    else if (createAccount && !result.data.session) {
-      setMessage('Cuenta creada. Revisa tu correo para confirmar el acceso.')
-      setMessageIsSuccess(true)
+    try {
+      const result = createAccount
+        ? await supabase.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: `${window.location.origin}${appUrl(readView(window.location.search))}` },
+          })
+        : await supabase.auth.signInWithPassword({ email, password })
+      if (result.error) setMessage(result.error.message)
+      else if (createAccount && !result.data.session) {
+        setMessage('Cuenta creada. Revisa tu correo para confirmar el acceso.')
+        setMessageIsSuccess(true)
+      }
+    } catch {
+      setMessage('No se pudo completar el acceso con correo. Comprueba tu conexión e inténtalo de nuevo.')
+    } finally {
+      setBusy(false)
     }
   }
 
   async function requestPasswordReset() {
+    if (busy || openingGoogle) return
+    setMessageIsSuccess(false)
     if (!email.trim()) {
       setMessage('Introduce primero el correo de tu cuenta.')
-      setMessageIsSuccess(false)
       return
     }
     setBusy(true)
     setMessage('')
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}${appUrl(readView(window.location.search))}`,
-    })
-    setBusy(false)
-    setMessage(error ? error.message : 'Te hemos enviado un enlace para cambiar la contraseña.')
-    setMessageIsSuccess(!error)
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}${appUrl(readView(window.location.search))}`,
+      })
+      setMessage(error ? error.message : 'Te hemos enviado un enlace para cambiar la contraseña.')
+      setMessageIsSuccess(!error)
+    } catch {
+      setMessage('No se pudo solicitar el enlace. Comprueba tu conexión e inténtalo de nuevo.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -214,8 +232,8 @@ function AuthScreen({ onBack, initialMessage = '' }: { onBack: () => void; initi
         </>}
         {message && <p role="status" className={messageIsSuccess ? 'notice success' : 'notice error'}>{message}</p>}
         <div className="segmented" aria-label="Modo de acceso">
-          <button type="button" className={!createAccount ? 'active' : ''} aria-pressed={!createAccount} disabled={busy || openingGoogle} onClick={() => setCreateAccount(false)}>Entrar</button>
-          <button type="button" className={createAccount ? 'active' : ''} aria-pressed={createAccount} disabled={busy || openingGoogle} onClick={() => setCreateAccount(true)}>Crear cuenta</button>
+          <button type="button" className={!createAccount ? 'active' : ''} aria-pressed={!createAccount} disabled={busy || openingGoogle} onClick={() => switchMode(false)}>Entrar</button>
+          <button type="button" className={createAccount ? 'active' : ''} aria-pressed={createAccount} disabled={busy || openingGoogle} onClick={() => switchMode(true)}>Crear cuenta</button>
         </div>
         <form onSubmit={submit}>
           <label>

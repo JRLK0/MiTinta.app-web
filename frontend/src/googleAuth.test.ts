@@ -136,6 +136,34 @@ describe('Google login with the real Supabase PKCE client', () => {
     expect(setSession).not.toHaveBeenCalled()
   })
 
+  it('returns to the signed-in profile after cancelling and leaves the active session untouched', async () => {
+    await startGoogle(config, 'existing-id')
+    window.location.search = '?error=access_denied&error_description=private'
+    const result = takeGoogleReturn()!
+    expect(result.attempt?.accountId).toBe('existing-id')
+    expect(await completeGoogle(result, config, client)).toContain('cancelado')
+    expect(replaceState.mock.calls[0][2]).toBe(appUrl('decks') + '&editor=deck-1')
+    expect(request).not.toHaveBeenCalled()
+    expect(setSession).not.toHaveBeenCalled()
+    expect(storage.size).toBe(0)
+  })
+
+  it('rejects a response without a Google identity even for the same email', async () => {
+    request.mockResolvedValueOnce(Response.json({
+      ...tokenResponse, user: { ...tokenResponse.user, identities: [{ provider: 'email' }] },
+    }))
+    expect(await completeGoogle(await roundTrip(), config, client)).toContain('No se pudo')
+    expect(setSession).not.toHaveBeenCalled()
+  })
+
+  it('accepts a verified provider list if Supabase omits the identities array', async () => {
+    request.mockResolvedValueOnce(Response.json({
+      ...tokenResponse, user: { ...tokenResponse.user, identities: undefined, app_metadata: { providers: ['email', 'google'] } },
+    }))
+    expect(await completeGoogle(await roundTrip(), config, client)).toBe('')
+    expect(setSession).toHaveBeenCalledTimes(1)
+  })
+
   it('does not disclose server errors or create a session on exchange failure', async () => {
     request.mockResolvedValueOnce(Response.json({ msg: 'private' }, { status: 400 }))
     const message = await completeGoogle(await roundTrip(), config, client)
