@@ -247,6 +247,35 @@
 .auth-shell :is(input,button),.recovery-panel :is(input,button) { min-height:44px }
 .auth-shell :is(input),.recovery-panel input { font-size:16px }
 .auth-shell .text-command,.recovery-panel .text-command { color:var(--accent) }
+@font-face {
+  font-family:"Google Sans"; src:url('./google-sans-medium.woff2') format('woff2');
+  font-style:normal; font-weight:500; font-display:swap
+}
+.auth-shell .auth-panel { padding-block:32px }
+.auth-shell .auth-intro { margin:16px 0 20px; text-wrap:pretty }
+.auth-shell .google-signin {
+  display:flex; align-items:center; justify-content:center; gap:10px; padding:0 12px; min-height:48px; width:100%;
+  border:1px solid #747775; border-radius:999px; background:#fff; color:#1f1f1f;
+  font:500 14px/20px "Google Sans",var(--font-ui); letter-spacing:0; transition:box-shadow .16s,opacity .16s
+}
+.google-signin img { width:20px; height:20px; flex:none; background:#fff }
+.google-signin:disabled { opacity:.65; cursor:default }
+.google-signin:enabled:hover { box-shadow:0 1px 5px #0003,inset 0 0 0 30px #30303009 }
+.google-signin:enabled:active { box-shadow:inset 0 0 0 30px #30303014 }
+.google-signin:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.auth-shell .google-hint { color:var(--muted); font-size:13px; line-height:1.45; text-align:center; margin:9px 0 0 }
+.signin-divider { display:flex; gap:12px; align-items:center; margin:18px 0; color:var(--muted); font-size:13px }
+.signin-divider::before,.signin-divider::after { content:""; flex:1; height:1px; background:var(--line-bright) }
+.auth-panel .notice { margin:0 0 14px; line-height:1.45 }
+.auth-panel .signin-back { display:block; margin:0 auto; color:var(--muted) }
+.auth-panel form .text-command { margin-top:-9px }
+.auth-shell .segmented button { border-radius:12px }
+@media (max-height:810px) {
+  .auth-shell .auth-panel { padding-block:22px }
+  .auth-shell .auth-intro { margin:10px 0 16px }
+  .signin-divider { margin:12px 0 }
+  .auth-panel form { margin-top:12px; gap:12px }
+}
 .card-viewer-backdrop,.filter-sheet-backdrop,.deck-modal-backdrop { background:rgb(0 6 22/.76); backdrop-filter:blur(8px) }
 .card-viewer-backdrop .card-viewer,.deck-import-modal { border-radius:22px; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow-soft) }
 .card-viewer .viewer-details h2,.deck-import-modal h2,.public-deck-hero h1 { font:600 clamp(32px,3vw,44px)/1.04 var(--font-story); letter-spacing:-.02em; color:var(--ink) }

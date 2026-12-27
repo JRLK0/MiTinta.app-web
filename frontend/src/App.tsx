@@ -29,7 +29,9 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
-import { initialAuthCallback, isConfigured, supabase, initializeBackend, subscribeBackend, getBackendState } from './supabase'
+import { forgetGoogleAttempt } from './googleAuth'
+import googleIcon from './google-signin.png'
+import { canUseGoogle, signInWithGoogle, googleMessage, initialAuthCallback, isConfigured, supabase, initializeBackend, subscribeBackend, getBackendState } from './supabase'
 import { authCallbackMessage } from './authCallback'
 import { CatalogBrowser } from './CatalogBrowser'
 import { CardFilterBar, COMMON_SORT_OPTIONS } from './CardFilterBar'
@@ -101,11 +103,11 @@ export default function App() {
       if (!active) return
       setPrivateLocalDataOwner(data.session?.user.id ?? null)
       setSession(data.session)
-      const message = authCallbackMessage(initialAuthCallback, Boolean(data.session))
+      const message = googleMessage || authCallbackMessage(initialAuthCallback, Boolean(data.session))
       if (message) {
         setCallbackMessage(message)
         setPasswordRecovery(false)
-        setShowAuth(true)
+        if (!new URLSearchParams(window.location.search).has('auth')) navigate(readView(window.location.search), true, true)
       }
       setCheckingSession(false)
     }).catch(() => { if (active) { setSession(null); setCheckingSession(false) } })
@@ -135,7 +137,7 @@ export default function App() {
     <GuestDashboard onSignIn={() => { setShowAuth(true); void initializeBackend() }} /><FanCredit />
   </>
   if (checkingSession) return <LoadingScreen />
-  if (callbackMessage && showAuth) return <><AuthScreen initialMessage={callbackMessage} onBack={() => { setShowAuth(false); setCallbackMessage('') }} /><FanCredit /></>
+  if (callbackMessage && showAuth) return <><AuthScreen initialMessage={callbackMessage} onBack={() => { setCallbackMessage(''); if (session) setShowAuth(false); else cancelSignIn() }} /><FanCredit /></>
   if (passwordRecovery && session) return <><PasswordRecoveryScreen onComplete={() => setPasswordRecovery(false)} /><FanCredit /></>
   if (sharedDeckId) return <><PublicDeck deckId={sharedDeckId} /><FanCredit /></>
   if (!session) return <>{showAuth || location.view === 'collection' || location.view === 'decks' ? <AuthScreen onBack={cancelSignIn} /> : <GuestDashboard onSignIn={requireSignIn} />}<FanCredit /></>
@@ -154,8 +156,41 @@ function AuthScreen({ onBack, initialMessage = '' }: { onBack: () => void; initi
   const [message, setMessage] = useState(initialMessage)
   const [messageIsSuccess, setMessageIsSuccess] = useState(false)
 
+  const [offerGoogle, setOfferGoogle] = useState<boolean | null>(null)
+  const [openingGoogle, setOpeningGoogle] = useState(false)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => { controller.abort(); setOfferGoogle(false) }, 8000)
+    void canUseGoogle(controller.signal).then(available => {
+      window.clearTimeout(timeout)
+      if (!controller.signal.aborted) setOfferGoogle(available)
+    })
+    function restored(event: PageTransitionEvent) {
+      if (!event.persisted) return
+      forgetGoogleAttempt()
+      setOpeningGoogle(false)
+    }
+    window.addEventListener('pageshow', restored)
+    return () => { window.clearTimeout(timeout); controller.abort(); window.removeEventListener('pageshow', restored) }
+  }, [])
+
+  async function openGoogle() {
+    if (busy || openingGoogle || !offerGoogle) return
+    setOpeningGoogle(true)
+    setMessage('')
+    setMessageIsSuccess(false)
+    try {
+      await signInWithGoogle()
+    } catch {
+      setOpeningGoogle(false)
+      setMessage('No se pudo abrir Google. Vuelve a intentarlo o entra con tu correo.')
+    }
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault()
+    if (busy || openingGoogle) return
     setBusy(true)
     setMessage('')
     setMessageIsSuccess(false)
@@ -196,13 +231,22 @@ function AuthScreen({ onBack, initialMessage = '' }: { onBack: () => void; initi
       <section className="auth-panel" aria-labelledby="auth-title">
         <h1 id="auth-title"><Wordmark home={import.meta.env.BASE_URL.replace(/collection\/$/, '') || '/'} /></h1>
         <p className="auth-intro">{readView(window.location.search) === 'decks' ? 'Inicia sesión para crear y editar tus mazos.' : readView(window.location.search) === 'collection' ? 'Inicia sesión para ver y gestionar tu colección.' : 'Inicia sesión para añadir cartas y sincronizar tus dispositivos.'}</p>
-        <button type="button" className="text-command" onClick={onBack}>Volver a explorar</button>
         {!isConfigured && (
           <p className="notice error">Falta configurar la conexión pública con Supabase.</p>
         )}
+        {offerGoogle !== false && isConfigured && <>
+          <button type="button" className="google-signin" onClick={() => void openGoogle()}
+            aria-busy={openingGoogle || offerGoogle === null} aria-describedby="google-hint" disabled={busy || openingGoogle || !offerGoogle}>
+            <img src={googleIcon} alt="" width="20" height="20" />
+            {openingGoogle ? 'Abriendo Google…' : 'Continuar con Google'}
+          </button>
+          <p className="google-hint" id="google-hint">Si ya usas MiTinta, elige el mismo correo.</p>
+          <div className="signin-divider">o con tu correo</div>
+        </>}
+        {message && <p role="status" className={messageIsSuccess ? 'notice success' : 'notice error'}>{message}</p>}
         <div className="segmented" aria-label="Modo de acceso">
-          <button type="button" className={!createAccount ? 'active' : ''} onClick={() => setCreateAccount(false)}>Entrar</button>
-          <button type="button" className={createAccount ? 'active' : ''} onClick={() => setCreateAccount(true)}>Crear cuenta</button>
+          <button type="button" className={!createAccount ? 'active' : ''} aria-pressed={!createAccount} disabled={busy || openingGoogle} onClick={() => setCreateAccount(false)}>Entrar</button>
+          <button type="button" className={createAccount ? 'active' : ''} aria-pressed={createAccount} disabled={busy || openingGoogle} onClick={() => setCreateAccount(true)}>Crear cuenta</button>
         </div>
         <form onSubmit={submit}>
           <label>
@@ -213,12 +257,12 @@ function AuthScreen({ onBack, initialMessage = '' }: { onBack: () => void; initi
             Contraseña
             <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={createAccount ? 'new-password' : 'current-password'} minLength={6} required />
           </label>
-          {message && <p className={messageIsSuccess ? 'notice success' : 'notice error'}>{message}</p>}
-          <button className="primary-command" disabled={busy || !isConfigured}>
+          <button className="primary-command" disabled={busy || openingGoogle || !isConfigured}>
             {busy ? 'Conectando…' : createAccount ? 'Crear mi cuenta' : 'Entrar y continuar'}
           </button>
-          {!createAccount && <button type="button" className="text-command" onClick={() => void requestPasswordReset()} disabled={busy || !isConfigured}>He olvidado mi contraseña</button>}
+          {!createAccount && <button type="button" className="text-command" onClick={() => void requestPasswordReset()} disabled={busy || openingGoogle || !isConfigured}>He olvidado mi contraseña</button>}
         </form>
+        <button type="button" className="text-command signin-back" onClick={onBack} disabled={openingGoogle}>Volver a explorar</button>
       </section>
       <aside className="auth-art" aria-hidden="true">
         <StoryBook />

@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { completeGoogle, googleAvailable, startGoogle, takeGoogleReturn } from './googleAuth'
 import { readAuthCallback } from './authCallback'
 import { readBackendConfig, sameBackend, prepareBackendSession, type BackendConfig } from './backendConfig'
 
@@ -7,6 +8,8 @@ const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? ''
 
 export const isConfigured = Boolean(url && publishableKey)
 // Capture before createClient: URL detection may finish before React subscribes.
+let googleReturn = takeGoogleReturn()
+export let googleMessage = ''
 export const initialAuthCallback = readAuthCallback(typeof window === 'undefined' ? '' : window.location.hash)
 export let supabase: SupabaseClient
 if (!import.meta.env.VITE_BACKEND_CONFIG_URL) {
@@ -14,7 +17,7 @@ if (!import.meta.env.VITE_BACKEND_CONFIG_URL) {
 }
 
 export type BackendState = { status: 'checking' | 'ready' | 'maintenance' | 'error'; message?: string }
-let backendState: BackendState = { status: import.meta.env.VITE_BACKEND_CONFIG_URL ? 'checking' : 'ready' }
+let backendState: BackendState = { status: import.meta.env.VITE_BACKEND_CONFIG_URL || googleReturn ? 'checking' : 'ready' }
 const listeners = new Set<() => void>()
 export const getBackendState = () => backendState
 export function subscribeBackend(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener) } }
@@ -29,13 +32,44 @@ function verifyBackend(endpoint: string) {
   return verification
 }
 
+async function googleConfig() {
+  const endpoint = import.meta.env.VITE_BACKEND_CONFIG_URL
+  if (!endpoint) return { url, publishableKey, version: 'static', maintenance: !isConfigured }
+  const current = await verifyBackend(endpoint)
+  if (!activeConfig || current.maintenance || !sameBackend(activeConfig, current)) throw new Error('Conexión no disponible')
+  return current
+}
+
+export async function canUseGoogle(signal: AbortSignal) {
+  try {
+    return await googleAvailable(await googleConfig(), signal)
+  } catch {
+    return false
+  }
+}
+
+export async function signInWithGoogle() {
+  await startGoogle(await googleConfig())
+}
+
+async function finishSignIn(config: BackendConfig) {
+  const result = googleReturn
+  googleReturn = null
+  if (result) googleMessage = await completeGoogle(result, config, supabase)
+}
+
 export function initializeBackend(): Promise<void> {
   const endpoint = import.meta.env.VITE_BACKEND_CONFIG_URL
-  if (!endpoint) return Promise.resolve()
   if (initialization) return initialization
+  if (!endpoint && !googleReturn) return Promise.resolve()
   updateBackend({ status: 'checking' })
   initialization = (async () => {
     try {
+      if (!endpoint) {
+        await finishSignIn(await googleConfig())
+        updateBackend({ status: 'ready' })
+        return
+      }
       const config = await verifyBackend(endpoint)
       if (config.maintenance) {
         updateBackend({ status: 'maintenance', message: 'MiTinta está en mantenimiento. Puedes seguir consultando el catálogo.' })
@@ -75,7 +109,8 @@ export function initializeBackend(): Promise<void> {
       })
       supabase = client
       activeConfig = config
-      updateBackend({ status: 'ready' })
+      await finishSignIn(config)
+      if (backendState.status === 'checking') updateBackend({ status: 'ready' })
     } catch {
       updateBackend({ status: 'error', message: 'No se pudo verificar la conexión. El catálogo sigue disponible.' })
     }

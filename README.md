@@ -14,6 +14,16 @@ npm run build
 
 Desde el repositorio Android, `web/` apunta a este repositorio como submódulo.
 
+## Acceso con Google
+
+La pantalla de acceso comprueba que Supabase tenga Google habilitado. El proveedor usa el origen `https://mitinta.app` y la URL de retorno que aparece en Supabase Auth. En Supabase, el primer identificador de cliente debe ser el de la aplicación web. A continuación van los identificadores Android separados por comas. El secreto de Google se configura exclusivamente en el proveedor de Supabase.
+
+La web vuelve a `https://mitinta.app/collection/`. El cliente de Google usa PKCE con S256 y conserva el verificador durante un máximo de 15 minutos en la pestaña que inició el acceso. El cliente habitual de MiTinta recibe únicamente la sesión de Supabase. Los enlaces de confirmación y recuperación por correo mantienen su flujo original. Para probar el retorno desde desarrollo, autoriza la URL exacta del entorno de pruebas en su propio servidor.
+
+La sesión y las colecciones se identifican por el usuario de Supabase. Se recomienda usar el mismo correo verificado en ambos dispositivos. Si el usuario elige otro correo podrá crear una cuenta independiente. Nunca se fusionan colecciones desde el navegador.
+
+El icono de acceso procede de los [recursos oficiales de Google](https://developers.google.com/identity/branding-guidelines). Google Sans Medium se sirve localmente con licencia [SIL OFL](frontend/public/OFL-GoogleSans.txt).
+
 ## Conexión con IA
 
 MiTinta ofrece un MCP remoto en **https://lorcana-mcp.mitinta.app/mcp** para consultar la colección, calcular faltantes y gestionar los mazos propios con autorización por usuario. En la cuenta de la web, **Conexiones de IA** permite consultar y revocar accesos. La colección es siempre de solo lectura. Consulta [la integración MCP](mcp/README.md) para herramientas, permisos, pruebas y despliegue.
