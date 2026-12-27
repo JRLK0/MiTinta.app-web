@@ -10,6 +10,7 @@ export const isConfigured = Boolean(url && publishableKey)
 // Capture before createClient: URL detection may finish before React subscribes.
 let googleReturn = takeGoogleReturn()
 export let googleMessage = ''
+export let googleAccountReturn: string | undefined
 export const initialAuthCallback = readAuthCallback(typeof window === 'undefined' ? '' : window.location.hash)
 export let supabase: SupabaseClient
 if (!import.meta.env.VITE_BACKEND_CONFIG_URL) {
@@ -48,14 +49,21 @@ export async function canUseGoogle(signal: AbortSignal) {
   }
 }
 
-export async function signInWithGoogle() {
-  await startGoogle(await googleConfig())
+export async function signInWithGoogle(accountId?: string) {
+  if (accountId) {
+    const { data, error } = await supabase.auth.getUser()
+    if (error || data.user?.id !== accountId || !data.user.email_confirmed_at) throw new Error('Vuelve a iniciar sesión.')
+  }
+  await startGoogle(await googleConfig(), accountId)
 }
 
 async function finishSignIn(config: BackendConfig) {
   const result = googleReturn
   googleReturn = null
-  if (result) googleMessage = await completeGoogle(result, config, supabase)
+  if (result) {
+    googleAccountReturn = result.attempt?.accountId
+    googleMessage = await completeGoogle(result, config, supabase)
+  }
 }
 
 export function initializeBackend(): Promise<void> {

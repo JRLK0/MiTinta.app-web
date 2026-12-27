@@ -10,6 +10,7 @@ type Attempt = {
   server: string
   version: string
   created: number
+  accountId?: string
   route: string
   verifier: Record<string, string>
 }
@@ -64,7 +65,7 @@ export function forgetGoogleAttempt() {
   try { window.sessionStorage.removeItem(attemptKey) } catch { /* Storage can be disabled. */ }
 }
 
-export async function startGoogle(config: BackendConfig) {
+export async function startGoogle(config: BackendConfig, accountId?: string) {
   if (config.maintenance || !globalThis.crypto?.subtle) throw new Error(retry)
   const target = new URL(import.meta.env.BASE_URL, window.location.origin)
   const verifier: Record<string, string> = {}
@@ -81,7 +82,7 @@ export async function startGoogle(config: BackendConfig) {
         url.searchParams.get('code_challenge_method') !== 's256' || !url.searchParams.get('code_challenge') ||
         !Object.keys(verifier).length) throw new Error(retry)
     const attempt: Attempt = {
-      server: config.url, version: config.version, created: Date.now(),
+      server: config.url, version: config.version, created: Date.now(), accountId,
       route: returnRoute(window.location.search, true).split('?')[1], verifier,
     }
     window.sessionStorage.setItem(attemptKey, JSON.stringify(attempt))
@@ -111,7 +112,7 @@ export function takeGoogleReturn(): GoogleReturn | null {
     pending.verifier && typeof pending.verifier === 'object' ? pending : null
   const message = error === 'access_denied' ? 'Has cancelado el acceso con Google. Puedes volver a intentarlo.'
     : error ? retry : !attempt || !/^[\w.-]{1,512}$/.test(code) ? expired : ''
-  window.history.replaceState(null, '', returnRoute(attempt?.route ?? '', Boolean(message)))
+  window.history.replaceState(null, '', returnRoute(attempt?.route ?? '', Boolean(message && !attempt?.accountId)))
   return { code, error: message, attempt }
 }
 
@@ -131,8 +132,14 @@ export async function completeGoogle(result: GoogleReturn, config: BackendConfig
     // A user could have signed in from another tab while the chooser was open.
     const current = await client.auth.getSession()
     if (current.error) return retry
-    if (current.data.session) return current.data.session.user.id === session.user.id
-      ? '' : 'Ya hay otra cuenta abierta en MiTinta. Cierra la sesión antes de cambiar de cuenta.'
+    const activeId = current.data.session?.user.id
+    if (attempt.accountId && (activeId !== attempt.accountId || session.user.id !== attempt.accountId)) {
+      return 'El correo de Google debe coincidir con el de la cuenta que tenías abierta. Se ha conservado tu sesión.'
+    }
+    if (activeId && activeId !== session.user.id) {
+      return 'Ya hay otra cuenta abierta en MiTinta. Cierra la sesión antes de cambiar de cuenta.'
+    }
+    if (activeId && !attempt.accountId) return ''
     const { error: saveError, data } = await client.auth.setSession({
       access_token: session.access_token, refresh_token: session.refresh_token,
     })

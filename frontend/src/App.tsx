@@ -14,6 +14,7 @@ import { CSSProperties, FormEvent, useEffect, useMemo, useRef, useState, useSync
 import type { Session } from '@supabase/supabase-js'
 import {
   CircleUserRound,
+  KeyRound,
   Bot,
   Cloud,
   Layers3,
@@ -29,9 +30,8 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
-import { forgetGoogleAttempt } from './googleAuth'
-import googleIcon from './google-signin.png'
-import { canUseGoogle, signInWithGoogle, googleMessage, initialAuthCallback, isConfigured, supabase, initializeBackend, subscribeBackend, getBackendState } from './supabase'
+import { GoogleAccount, useGoogleSignIn } from './GoogleAccount'
+import { googleAccountReturn, googleMessage, initialAuthCallback, isConfigured, supabase, initializeBackend, subscribeBackend, getBackendState } from './supabase'
 import { authCallbackMessage } from './authCallback'
 import { CatalogBrowser } from './CatalogBrowser'
 import { CardFilterBar, COMMON_SORT_OPTIONS } from './CardFilterBar'
@@ -103,7 +103,7 @@ export default function App() {
       if (!active) return
       setPrivateLocalDataOwner(data.session?.user.id ?? null)
       setSession(data.session)
-      const message = googleMessage || authCallbackMessage(initialAuthCallback, Boolean(data.session))
+      const message = (data.session ? '' : googleMessage) || authCallbackMessage(initialAuthCallback, Boolean(data.session))
       if (message) {
         setCallbackMessage(message)
         setPasswordRecovery(false)
@@ -156,37 +156,10 @@ function AuthScreen({ onBack, initialMessage = '' }: { onBack: () => void; initi
   const [message, setMessage] = useState(initialMessage)
   const [messageIsSuccess, setMessageIsSuccess] = useState(false)
 
-  const [offerGoogle, setOfferGoogle] = useState<boolean | null>(null)
-  const [openingGoogle, setOpeningGoogle] = useState(false)
-
-  useEffect(() => {
-    const controller = new AbortController()
-    const timeout = window.setTimeout(() => { controller.abort(); setOfferGoogle(false) }, 8000)
-    void canUseGoogle(controller.signal).then(available => {
-      window.clearTimeout(timeout)
-      if (!controller.signal.aborted) setOfferGoogle(available)
-    })
-    function restored(event: PageTransitionEvent) {
-      if (!event.persisted) return
-      forgetGoogleAttempt()
-      setOpeningGoogle(false)
-    }
-    window.addEventListener('pageshow', restored)
-    return () => { window.clearTimeout(timeout); controller.abort(); window.removeEventListener('pageshow', restored) }
-  }, [])
-
-  async function openGoogle() {
-    if (busy || openingGoogle || !offerGoogle) return
-    setOpeningGoogle(true)
-    setMessage('')
+  const { button: googleButton, openingGoogle } = useGoogleSignIn(busy, text => {
+    setMessage(text)
     setMessageIsSuccess(false)
-    try {
-      await signInWithGoogle()
-    } catch {
-      setOpeningGoogle(false)
-      setMessage('No se pudo abrir Google. Vuelve a intentarlo o entra con tu correo.')
-    }
-  }
+  })
 
   async function submit(event: FormEvent) {
     event.preventDefault()
@@ -234,12 +207,8 @@ function AuthScreen({ onBack, initialMessage = '' }: { onBack: () => void; initi
         {!isConfigured && (
           <p className="notice error">Falta configurar la conexión pública con Supabase.</p>
         )}
-        {offerGoogle !== false && isConfigured && <>
-          <button type="button" className="google-signin" onClick={() => void openGoogle()}
-            aria-busy={openingGoogle || offerGoogle === null} aria-describedby="google-hint" disabled={busy || openingGoogle || !offerGoogle}>
-            <img src={googleIcon} alt="" width="20" height="20" />
-            {openingGoogle ? 'Abriendo Google…' : 'Continuar con Google'}
-          </button>
+        {googleButton && <>
+          {googleButton}
           <p className="google-hint" id="google-hint">Si ya usas MiTinta, elige el mismo correo.</p>
           <div className="signin-divider">o con tu correo</div>
         </>}
@@ -307,6 +276,8 @@ function PasswordRecoveryScreen({ onComplete }: { onComplete: () => void }) {
 }
 
 function CollectionDashboard({ session, activeView, setActiveView }: { session: Session; activeView: AppView; setActiveView: (view: AppView) => void }) {
+  const [googleOpen, setGoogleOpen] = useState(googleAccountReturn === session.user.id)
+  const [googleError, setGoogleError] = useState(googleAccountReturn === session.user.id ? googleMessage : '')
   const [aiConnectionsOpen, setAIConnectionsOpen] = useState(false)
   const [entries, setEntries] = useState<CollectionEntry[]>([])
   const [catalogMetadata, setCatalogMetadata] = useState<CatalogCard[]>([])
@@ -633,6 +604,7 @@ function CollectionDashboard({ session, activeView, setActiveView }: { session: 
         ownershipForCard={ownershipForCard}
         account={<AccountMenu
           email={session.user.email ?? ''}
+          onGoogleAccount={session.user.email_confirmed_at ? () => setGoogleOpen(true) : undefined}
           onAIConnections={() => setAIConnectionsOpen(true)}
           soundEnabled={soundEnabled}
           onToggleSound={() => {
@@ -698,6 +670,8 @@ function CollectionDashboard({ session, activeView, setActiveView }: { session: 
       {selectedEntry && <CardViewer card={{ id: selectedEntry.card_id, name: selectedEntry.card_name, version: selectedEntry.card_version, imageUrl: selectedEntry.image_url, setCode: selectedEntry.set_code, setName: selectedEntry.set_name, collectorNumber: selectedEntry.collector_number, rarity: selectedEntry.rarity, ink: selectedEntry.ink, normalPriceEur: selectedEntry.normal_price_eur, foilPriceEur: selectedEntry.foil_price_eur, language: selectedEntry.language }} foil={effectiveCardFinish(selectedEntry.rarity, selectedEntry.finish) === 'FOIL'} canToggleFoil ownershipForCard={ownershipForCard} onAddCopy={addCopy} onClose={() => setSelectedEntry(null)} />}
       {arrivalCelebration && <ScanArrivalCelebration key={arrivalCelebration.nonce} entry={arrivalCelebration.entry} jackpot={arrivalCelebration.jackpot} />}
       {starterImporterOpen && <StarterDeckImporter catalog={catalogMetadata} busy={starterImportBusy} onClose={() => setStarterImporterOpen(false)} onImport={importStarterDeck} />}
+      {googleOpen && <GoogleAccount user={session.user} initialMessage={googleError}
+        onClose={() => { setGoogleOpen(false); setGoogleError('') }} />}
       {aiConnectionsOpen && <AIConnections onClose={() => setAIConnectionsOpen(false)} />}
     </div>
   )
@@ -705,6 +679,7 @@ function CollectionDashboard({ session, activeView, setActiveView }: { session: 
 
 function AccountMenu({
   email,
+  onGoogleAccount,
   onAIConnections,
   soundEnabled,
   onToggleSound,
@@ -712,6 +687,7 @@ function AccountMenu({
   onSignOut,
 }: {
   email: string
+  onGoogleAccount?: () => void
   onAIConnections: () => void
   soundEnabled: boolean
   onToggleSound: () => void
@@ -742,6 +718,7 @@ function AccountMenu({
       {open && (
         <div className="account-menu-panel" role="menu">
           <div className="account-identity">{email}</div>
+          {onGoogleAccount && <button type="button" role="menuitem" onClick={() => { setOpen(false); onGoogleAccount() }}><KeyRound aria-hidden="true" />Acceso con Google</button>}
           <button type="button" role="menuitem" onClick={() => { setOpen(false); onAIConnections() }}><Bot aria-hidden="true" />Conexiones de IA</button>
           <button type="button" role="menuitem" onClick={() => { onToggleSound(); }}>
             {soundEnabled ? <Volume2 /> : <VolumeX />}

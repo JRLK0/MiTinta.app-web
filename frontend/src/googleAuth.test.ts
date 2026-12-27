@@ -37,8 +37,8 @@ beforeEach(() => {
 })
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers() })
 
-async function roundTrip() {
-  await startGoogle(config)
+async function roundTrip(accountId?: string) {
+  await startGoogle(config, accountId)
   window.location.search = '?code=single-use&view=catalog&redirect=https://example.org'
   return takeGoogleReturn()!
 }
@@ -113,6 +113,26 @@ describe('Google login with the real Supabase PKCE client', () => {
   it('preserves a different signed-in user from another tab', async () => {
     getSession.mockResolvedValue({ data: { session: { user: { id: 'someone-else' } } } })
     expect(await completeGoogle(await roundTrip(), config, client)).toContain('otra cuenta')
+    expect(setSession).not.toHaveBeenCalled()
+  })
+
+  it('refreshes an existing profile only when both identities have the same Supabase owner', async () => {
+    getSession.mockResolvedValue({ data: { session: { user: { id: 'existing-id' } } } })
+    const result = await roundTrip('existing-id')
+    expect(await completeGoogle(result, config, client)).toBe('')
+    expect(setSession).toHaveBeenCalledTimes(1)
+    expect(assign.mock.calls[0][0]).not.toContain('existing-id')
+  })
+
+  it('keeps the existing session if the selected Google account belongs to another user', async () => {
+    getSession.mockResolvedValue({ data: { session: { user: { id: 'existing-id' } } } })
+    request.mockResolvedValueOnce(Response.json({ ...tokenResponse, user: { ...tokenResponse.user, id: 'other-google-user' } }))
+    expect(await completeGoogle(await roundTrip('existing-id'), config, client)).toContain('coincidir')
+    expect(setSession).not.toHaveBeenCalled()
+  })
+
+  it('does not restore access after signing out in another tab during profile confirmation', async () => {
+    expect(await completeGoogle(await roundTrip('existing-id'), config, client)).toContain('coincidir')
     expect(setSession).not.toHaveBeenCalled()
   })
 

@@ -253,11 +253,24 @@
 }
 .auth-shell .auth-panel { padding-block:32px }
 .auth-shell .auth-intro { margin:16px 0 20px; text-wrap:pretty }
-.auth-shell .google-signin {
+:is(.auth-shell,.google-account) .google-signin {
   display:flex; align-items:center; justify-content:center; gap:10px; padding:0 12px; min-height:48px; width:100%;
   border:1px solid #747775; border-radius:999px; background:#fff; color:#1f1f1f;
   font:500 14px/20px "Google Sans",var(--font-ui); letter-spacing:0; transition:box-shadow .16s,opacity .16s
 }
+.google-account {
+  width:min(426px,calc(100vw - 32px)); max-height:calc(100dvh - 48px); padding:22px 24px;
+  color:var(--ink); background:var(--surface); border:1px solid var(--line-bright); border-radius:20px; box-shadow:var(--shadow-soft)
+}
+.google-account::backdrop { background:#020b1eb8; backdrop-filter:blur(5px) }
+.google-account header,.google-account .google-active { display:flex; align-items:center; gap:10px }
+.google-account h2 { flex:1; color:var(--gold); margin:0; font:600 29px/1.12 var(--font-story) }
+.google-account .close-google { border:1px solid var(--line); background:transparent; color:var(--ink); display:grid; place-items:center; border-radius:50%; width:44px; height:44px; flex:none }
+.google-account .close-google svg { width:20px }
+.google-account p { margin:14px 0; font-size:15px; line-height:1.55 }
+.google-account p.account-address { overflow-wrap:anywhere; margin:4px 0 16px; color:var(--muted); font-size:14px }
+.google-account .google-active { color:var(--success); font-weight:600 }
+.google-account .google-privacy { display:inline-block; margin-top:14px; color:var(--accent); text-underline-offset:3px; font-size:14px }
 .google-signin img { width:20px; height:20px; flex:none; background:#fff }
 .google-signin:disabled { opacity:.65; cursor:default }
 .google-signin:enabled:hover { box-shadow:0 1px 5px #0003,inset 0 0 0 30px #30303009 }

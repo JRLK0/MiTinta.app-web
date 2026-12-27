@@ -20,6 +20,8 @@ La pantalla de acceso comprueba que Supabase tenga Google habilitado. El proveed
 
 La web vuelve a `https://mitinta.app/collection/`. El cliente de Google usa PKCE con S256 y conserva el verificador durante un máximo de 15 minutos en la pestaña que inició el acceso. El cliente habitual de MiTinta recibe únicamente la sesión de Supabase. Los enlaces de confirmación y recuperación por correo mantienen su flujo original. Para probar el retorno desde desarrollo, autoriza la URL exacta del entorno de pruebas en su propio servidor.
 
+Con la sesión abierta, el menú **Acceso con Google** permite comprobar el vínculo o volver a entrar por Google con el mismo correo. Antes de renovar la sesión se comprueba que la cuenta de partida siga abierta y que Supabase haya devuelto el mismo identificador.
+
 La sesión y las colecciones se identifican por el usuario de Supabase. Se recomienda usar el mismo correo verificado en ambos dispositivos. Si el usuario elige otro correo podrá crear una cuenta independiente. Nunca se fusionan colecciones desde el navegador.
 
 El icono de acceso procede de los [recursos oficiales de Google](https://developers.google.com/identity/branding-guidelines). Google Sans Medium se sirve localmente con licencia [SIL OFL](frontend/public/OFL-GoogleSans.txt).
