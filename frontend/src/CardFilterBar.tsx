@@ -19,6 +19,8 @@ type CardFilterBarProps = {
   totalCount: number
   specificControls?: ReactNode
   compact?: boolean
+  tools?: ReactNode
+  fixedAlbum?: boolean
   extraActiveCount?: number
   extraActiveLabel?: string
   onReset?: () => void
@@ -80,7 +82,7 @@ function FilterPopover({ label, value, options, onSelect, searchable = false, ic
       if ((target as HTMLElement).closest?.('.filter-popover-menu')) return
       setOpen(false)
     }
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setOpen(false); root.current?.querySelector('button')?.focus() } }
     window.addEventListener('resize', place)
     window.addEventListener('scroll', place, true)
     document.addEventListener('mousedown', close)
@@ -108,8 +110,9 @@ function FilterPopover({ label, value, options, onSelect, searchable = false, ic
     >
       {searchable && <label className="filter-menu-search"><Search /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar colección" autoFocus /></label>}
       <div className="filter-option-list" role="listbox" aria-label={label} style={{ maxHeight: searchable ? box.maxHeight - 56 : box.maxHeight }}>
+        {!visible.length && <p className="nothing-matched">No hay coincidencias</p>}
         {visible.map((option) => (
-          <button key={option.value} className={option.value === value ? 'selected' : ''} role="option" aria-selected={option.value === value} onClick={() => { onSelect(option.value); setOpen(false); setQuery('') }}>
+          <button key={option.value} className={option.value === value ? 'selected' : ''} role="option" aria-selected={option.value === value} onClick={() => { onSelect(option.value); setOpen(false); setQuery(''); root.current?.querySelector('button')?.focus() }}>
             {option.label}{option.value === value && <i />}
           </button>
         ))}
@@ -120,7 +123,7 @@ function FilterPopover({ label, value, options, onSelect, searchable = false, ic
 
   return <div className={`filter-popover${open ? ' open' : ''}`} ref={root}>
     <span className="filter-field-label">{icon}{label}</span>
-    <button className="filter-popover-trigger" onClick={() => setOpen((current) => !current)} aria-expanded={open} aria-haspopup="listbox"><span>{selected}</span><ChevronDown /></button>
+    <button className="filter-popover-trigger" onClick={() => setOpen((current) => !current)} aria-expanded={open} aria-haspopup="listbox" aria-label={label + ' · ' + selected}><span>{selected}</span><ChevronDown /></button>
     {menu}
   </div>
 }
@@ -193,7 +196,8 @@ function FilterGroups({
   </>
 }
 
-export function CardFilterBar({ cards, filters, onFiltersChange, sort, sortOptions, onSortChange, resultCount, totalCount, specificControls, compact = false, extraActiveCount = 0, extraActiveLabel = 'Filtro adicional', onReset }: CardFilterBarProps) {
+export function CardFilterBar({ cards, filters, onFiltersChange, sort, sortOptions, onSortChange, resultCount, totalCount, specificControls, compact = false, tools, fixedAlbum, extraActiveCount = 0, extraActiveLabel = 'Filtro adicional', onReset }: CardFilterBarProps) {
+  const search = useRef<HTMLInputElement>(null)
   const [sheetOpen, setSheetOpen] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
@@ -231,9 +235,7 @@ export function CardFilterBar({ cards, filters, onFiltersChange, sort, sortOptio
   }, [sheetOpen])
 
   const selections = [
-    ...(filters.query.trim() ? [{ label: `Búsqueda: ${filters.query}`, clear: () => patch({ query: '' }) }] : []),
     ...(filters.setCode !== 'ALL' ? [{ label: sets.find(set => set.value === filters.setCode)?.label ?? filters.setCode, clear: () => patch({ setCode: 'ALL' }) }] : []),
-    ...filters.inks.map(value => ({ label: INK_OPTIONS.find(option => option.value === value)?.label ?? value, clear: () => patch({ inks: toggleFilterValue(filters.inks, value) }) })),
     ...filters.rarities.map(value => ({ label: RARITY_OPTIONS.find(option => option.value === value)?.label ?? value, clear: () => patch({ rarities: toggleFilterValue(filters.rarities, value) }) })),
     ...filters.types.map(value => ({ label: TYPE_OPTIONS.find(option => option.value === value)?.label ?? value, clear: () => patch({ types: toggleFilterValue(filters.types, value) }) })),
     ...filters.costs.map(value => ({ label: `Coste ${value}`, clear: () => patch({ costs: toggleFilterValue(filters.costs, value) }) })),
@@ -251,13 +253,13 @@ export function CardFilterBar({ cards, filters, onFiltersChange, sort, sortOptio
         </header>
         <div className="filter-sheet-body">
           <FilterPopover label="Ordenar" value={sort} options={sortOptions} onSelect={onSortChange} icon={<ArrowUpDown />} />
-          <FilterPopover label="Colección" value={filters.setCode} options={[{ value: 'ALL', label: 'Todas las colecciones' }, ...sets]} onSelect={(setCode) => patch({ setCode })} searchable icon={<BookOpen />} />
+          {!fixedAlbum && <FilterPopover label="Colección" value={filters.setCode} options={[{ value: 'ALL', label: 'Todas las colecciones' }, ...sets]} onSelect={(setCode) => patch({ setCode })} searchable icon={<BookOpen />} />}
           <FilterPopover label="Precio" value={filters.price} options={PRICE_OPTIONS} onSelect={(price) => patch({ price: price as CardFilterState['price'] })} icon={<CircleDollarSign />} />
           <FilterGroups filters={filters} patch={patch} specificControls={specificControls} />
         </div>
         <footer>
           {activeCount > 0 && <button type="button" className="filter-reset" onClick={() => { onFiltersChange({ ...EMPTY_CARD_FILTERS }); onReset?.() }}><X />Limpiar <b>{activeCount}</b></button>}
-          <button type="button" className="filter-sheet-apply" onClick={() => setSheetOpen(false)}>Ver {resultCount.toLocaleString('es-ES')} cartas</button>
+          <button type="button" className="filter-sheet-apply" onClick={() => setSheetOpen(false)}>Ver {resultCount.toLocaleString('es-ES', { useGrouping: true })} cartas</button>
         </footer>
       </div>
     </div>,
@@ -266,17 +268,38 @@ export function CardFilterBar({ cards, filters, onFiltersChange, sort, sortOptio
 
   return <section className={`card-filter-bar${compact ? ' compact' : ''}`} aria-label="Filtros de cartas">
     <div className="filter-command-row">
-      <label className="filter-search"><span className="sr-only">Buscar cartas</span><Search aria-hidden="true" /><input value={filters.query} onChange={(event) => patch({ query: event.target.value })} placeholder="Nombre, texto, colección o número" /></label>
+      <div className="filter-search">
+        <Search aria-hidden="true" />
+        <input ref={search} value={filters.query} onChange={event => patch({ query: event.target.value })}
+          onKeyDown={event => { if (event.key === 'Escape' && filters.query) patch({ query: '' }) }}
+          aria-label="Buscar cartas" placeholder="Buscar cartas" title="Nombre, texto, edición o #número" maxLength={140} />
+        {filters.query && <button className="clear-search" type="button" aria-label="Borrar búsqueda"
+          onClick={() => { patch({ query: '' }); search.current?.focus() }}><X aria-hidden="true" /></button>}
+      </div>
       <button ref={opener} type="button" aria-haspopup="dialog" className={`filter-sheet-open${activeCount > 0 ? ' active' : ''}`} onClick={() => setSheetOpen(true)}>
         <SlidersHorizontal />Filtros{activeCount > 0 && <b>{activeCount}</b>}
       </button>
       <div className="filter-sort-control">
         <FilterPopover label="Ordenar" value={sort} options={sortOptions} onSelect={onSortChange} icon={<ArrowUpDown />} />
       </div>
-      {activeCount > 0 && <button className="filter-reset desktop-only" onClick={() => { onFiltersChange({ ...EMPTY_CARD_FILTERS }); onReset?.() }}><X />Limpiar <b>{activeCount}</b></button>}
     </div>
     {selections.length > 0 && <div className="active-filters" aria-label="Filtros activos">{selections.map((selection, index) => <button key={`${selection.label}-${index}`} onClick={selection.clear} aria-label={`Quitar filtro: ${selection.label}`}>{selection.label}<X aria-hidden="true" /></button>)}</div>}
-    <footer className="filter-result-count"><strong>{resultCount.toLocaleString('es-ES')}</strong> de {totalCount.toLocaleString('es-ES')} cartas</footer>
+    <div className="quick-row">
+      <div className="fast-inks" role="group" aria-label="Filtrar por tinta">
+        <button type="button" aria-pressed={!filters.inks.length} onClick={() => patch({ inks: [] })}>Todas</button>
+        {INK_OPTIONS.map(ink => <button key={ink.value} type="button" aria-label={ink.label}
+          title={ink.label} aria-pressed={filters.inks.includes(ink.value)}
+          style={{ '--swatch': ink.color } as CSSProperties}
+          onClick={() => patch({ inks: toggleFilterValue(filters.inks, ink.value) })}>
+          <img width="23" height="23" src={inkIcon(ink.value)} alt="" />
+        </button>)}
+      </div>
+      <footer className="filter-result-count" role="status">
+        <span><strong>{resultCount.toLocaleString('es-ES', { useGrouping: true })}</strong>{totalCount !== resultCount && ' de ' + totalCount.toLocaleString('es-ES', { useGrouping: true })} {totalCount === 1 ? 'carta' : 'cartas'}</span>
+        {activeCount > 0 && <button type="button" className="clear-all" onClick={() => { onFiltersChange({ ...EMPTY_CARD_FILTERS }); onReset?.() }}>Limpiar <X aria-hidden="true" /></button>}
+      </footer>
+      {tools}
+    </div>
     {sheet}
   </section>
 }

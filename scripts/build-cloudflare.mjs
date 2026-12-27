@@ -22,6 +22,7 @@ for (const args of [
 await cp('privacy', 'dist/privacy', { recursive: true })
 await mkdir('dist/shared', { recursive: true })
 await cp('shared/tokens.css', 'dist/shared/tokens.css')
+await cp('shared/art/OFL.txt', 'dist/shared/OFL.txt')
 if (!backend.url || !backend.publishableKey || !backend.version || typeof backend.maintenance !== 'boolean') {
   throw new Error('Configuración pública de backend incompleta')
 }

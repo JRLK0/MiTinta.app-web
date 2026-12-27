@@ -30,13 +30,15 @@ La importación de mazos comprados usa las listas de [LorcanaJSON](https://lorca
 
 ## Diseño web
 
-La web usa un tema claro, tipografía de sistema y un acento amatista. Los filtros comunes están en un panel lateral en escritorio y una hoja en móvil; búsqueda, ordenación, selecciones activas y resultados permanecen visibles. La colección agrupa importación y exportación bajo «Acciones». Los símbolos de coste del catálogo y de los filtros comparten el recurso oficial. La app Android mantiene su estética actual.
+La portada, la colección y la página de privacidad comparten Nocturna con la aplicación Android. Sobre el azul noche se combinan títulos en Crimson Pro, texto de sistema, acentos turquesa y detalles dorados. El libro interactivo permite explorar las tintas. La portada incluye una demostración del escáner y un enlace a [MiTinta en Google Play](https://play.google.com/store/apps/details?id=com.jorge.lorcanalector).
 
-El selector claro/oscuro comparte `frontend/public/theme.js` y `theme.css`, con paletas en `shared/tokens.css`. Guarda `mitinta-theme` en localStorage y sincroniza pestañas; el tema claro es el predeterminado.
+El catálogo y los álbumes se pueden explorar sin cuenta. La gema de búsqueda y el atajo Ctrl/Cmd + K permiten abrir una ficha por nombre o número. Al recorrer las ediciones con Tab o el ratón se mantiene la selección hasta activar un botón. La colección agrupa importación y exportación en «Acciones». Los símbolos de coste del catálogo y de los filtros comparten el recurso oficial.
+
+La primera visita abre Nocturna. El selector conserva el tema claro opcional, guarda `mitinta-theme` en localStorage y sincroniza las pestañas. El arranque del tema se comparte entre `theme.js`, `theme.css` y sus copias de `frontend/public/`. Las paletas están en `shared/tokens.css`. Las transiciones respetan la preferencia del dispositivo de reducir el movimiento.
 
 El catálogo reserva 242 números para Hyperia City (total previsto). Los números ausentes aparecen con ? y no se pueden añadir a la colección ni a los mazos. Los huecos se sustituyen automáticamente cuando el catálogo incorpora sus cartas.
 
-El constructor separa el catálogo (izquierda) de la lista (derecha). En móvil se alternan con Añadir cartas / Tu lista. Tus mazos, Opciones y Detalles agrupan biblioteca, descripción, privacidad, exportación, disponibilidad, precios y análisis; formato, cantidades y avisos siguen accesibles durante la construcción. La navegación de Colección, Catálogo y Mazos comparte la cabecera en escritorio y la barra inferior en móvil.
+El editor muestra el catálogo a la izquierda y la lista a la derecha. En móvil se cambia entre «Añadir cartas» y «Tu lista». El nombre se edita directamente. «Opciones» agrupa la descripción, la importación, la exportación y la privacidad. «Estado y estadísticas» muestra la disponibilidad, los precios y el análisis. La navegación del catálogo, los álbumes, la colección y los mazos usa la cabecera en escritorio y la barra inferior en móvil.
 
 Mis mazos es una biblioteca independiente del editor: muestra cartas reales, tintas animadas y el set numerado más alto de cada lista. Nuevo mazo exige elegir Core o Infinity antes de abrir el constructor. El botón Mis mazos vuelve a la biblioteca y conserva el borrador local; Continuar borrador permite retomarlo. Los resúmenes y las listas se cargan con paginación.
 

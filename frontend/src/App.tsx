@@ -1,3 +1,6 @@
+import { StoryBook, Wordmark } from '../../shared/Identity'
+import { BrowseSession, BrowsePosition, useCardWindow } from './BrowseSession'
+import { cardRarity } from './cardLookup'
 import { AppNavigation } from './AppNavigation'
 import { navigate, cancelSignIn, readView, appUrl, useAppLocation, viewLabels, type AppView } from './navigation'
 import { PublicAlbums } from './PublicAlbums'
@@ -30,7 +33,7 @@ import { initialAuthCallback, isConfigured, supabase, initializeBackend, subscri
 import { authCallbackMessage } from './authCallback'
 import { CatalogBrowser } from './CatalogBrowser'
 import { CardFilterBar, COMMON_SORT_OPTIONS } from './CardFilterBar'
-import { CardViewer, type AddCopy, type OwnershipForCard } from './CardViewer'
+import { CardViewer, type AddCopy, type OwnershipForCard } from './CardDialog'
 import { cardPrice, effectiveCardFinish, loadCatalog, type CatalogCard } from './catalog'
 import { collectionCardForFilters, EMPTY_CARD_FILTERS, filterCards, sortCards, type CardFilterState, type CommonSortMode } from './cardFilters'
 import { DeckStudio, PublicDeck } from './DeckStudio'
@@ -136,7 +139,7 @@ export default function App() {
   if (passwordRecovery && session) return <><PasswordRecoveryScreen onComplete={() => setPasswordRecovery(false)} /><FanCredit /></>
   if (sharedDeckId) return <><PublicDeck deckId={sharedDeckId} /><FanCredit /></>
   if (!session) return <>{showAuth || location.view === 'collection' || location.view === 'decks' ? <AuthScreen onBack={cancelSignIn} /> : <GuestDashboard onSignIn={requireSignIn} />}<FanCredit /></>
-  return <><CollectionDashboard key={session.user.id} session={session} activeView={location.view} setActiveView={goToView} /><FanCredit /></>
+  return <><BrowseSession key={session.user.id}><CollectionDashboard session={session} activeView={location.view} setActiveView={goToView} /></BrowseSession><FanCredit /></>
 }
 
 function LoadingScreen() {
@@ -191,14 +194,8 @@ function AuthScreen({ onBack, initialMessage = '' }: { onBack: () => void; initi
     <main className="auth-shell">
       <div className="auth-theme"><ThemeToggle /></div>
       <section className="auth-panel" aria-labelledby="auth-title">
-        <div className="brand-lockup">
-          <span className="brand-mark"><img src={`${import.meta.env.BASE_URL}ink-icons/amethyst.png`} alt="" width="30" height="30" /></span>
-          <div>
-
-            <h1 id="auth-title">MiTinta</h1>
-          </div>
-        </div>
-        <p className="auth-intro">{readView(window.location.search) === 'decks' ? 'Inicia sesión para crear y editar tus mazos.' : readView(window.location.search) === 'collection' ? 'Inicia sesión para ver y gestionar tu colección.' : 'Tu colección de Lorcana, siempre contigo.'}</p>
+        <h1 id="auth-title"><Wordmark home={import.meta.env.BASE_URL.replace(/collection\/$/, '') || '/'} /></h1>
+        <p className="auth-intro">{readView(window.location.search) === 'decks' ? 'Inicia sesión para crear y editar tus mazos.' : readView(window.location.search) === 'collection' ? 'Inicia sesión para ver y gestionar tu colección.' : 'Inicia sesión para añadir cartas y sincronizar tus dispositivos.'}</p>
         <button type="button" className="text-command" onClick={onBack}>Volver a explorar</button>
         {!isConfigured && (
           <p className="notice error">Falta configurar la conexión pública con Supabase.</p>
@@ -224,9 +221,9 @@ function AuthScreen({ onBack, initialMessage = '' }: { onBack: () => void; initi
         </form>
       </section>
       <aside className="auth-art" aria-hidden="true">
-        <img className="auth-card" src="https://cards.lorcast.io/card/digital/full/crd_cbc18e77d7ec4d50bf19650a9a559686.jpg" alt="" width="252" height="352" />
-        <p>Cada carta,<br />en su sitio.</p>
-        <span>Escanea en Android. Disfruta tu colección aquí.</span>
+        <StoryBook />
+        <p>MiTinta</p>
+        <span>Tu colección de Lorcana en Android y en la web.</span>
       </aside>
     </main>
   )
@@ -253,7 +250,7 @@ function PasswordRecoveryScreen({ onComplete }: { onComplete: () => void }) {
   return <main className="recovery-shell">
     <div className="auth-theme"><ThemeToggle /></div>
     <section className="recovery-panel" aria-labelledby="recovery-title">
-      <div className="brand-lockup"><span className="brand-mark"><img src={`${import.meta.env.BASE_URL}ink-icons/amethyst.png`} alt="" width="30" height="30" /></span><div><p className="eyebrow">MiTinta</p><h1 id="recovery-title">Nueva contraseña</h1></div></div>
+      <div className="brand-lockup"><span className="brand-mark"><img src={`${import.meta.env.BASE_URL}ink-icons/amethyst.png`} alt="" width="30" height="30" /></span><div><h1 id="recovery-title">Nueva contraseña</h1><p className="recovery-brand">MiTinta</p></div></div>
       <form onSubmit={updatePassword}>
         <label>Nueva contraseña<input type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={6} required /></label>
         <label>Confirmar contraseña<input type="password" autoComplete="new-password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} minLength={6} required /></label>
@@ -279,12 +276,15 @@ function CollectionDashboard({ session, activeView, setActiveView }: { session: 
   const [starterImportBusy, setStarterImportBusy] = useState(false)
   const [starterImportMessage, setStarterImportMessage] = useState('')
   const [cardSize, setCardSize] = useState(() => {
-    const saved = Number(window.localStorage.getItem('lorcana-card-size'))
+    let saved = 170
+    try { saved = Number(window.localStorage.getItem('lorcana-card-size')) } catch { /* Optional display preference. */ }
     return Number.isFinite(saved) && saved >= CARD_SIZE_MIN && saved <= CARD_SIZE_MAX ? saved : 170
   })
   const [newEntryKeys, setNewEntryKeys] = useState<Set<string>>(() => new Set())
   const [selectedEntry, setSelectedEntry] = useState<CollectionEntry | null>(null)
-  const [soundEnabled, setSoundEnabled] = useState(() => window.localStorage.getItem('lorcana-valuable-sound') !== 'off')
+  const [soundEnabled, setSoundEnabled] = useState(() => {
+    try { return window.localStorage.getItem('lorcana-valuable-sound') !== 'off' } catch { return true }
+  })
   const priceHistoryKey = `lorcana-price-history:${session.user.id}`
   const [priceHistory, setPriceHistory] = useState<PriceHistory>(() => parsePriceHistory(window.localStorage.getItem(priceHistoryKey)))
   const [arrivalCelebration, setArrivalCelebration] = useState<{ entry: CollectionEntry; jackpot: boolean; nonce: number } | null>(null)
@@ -300,12 +300,12 @@ function CollectionDashboard({ session, activeView, setActiveView }: { session: 
   }, [])
 
   useEffect(() => {
-    window.localStorage.setItem('lorcana-card-size', String(cardSize))
+    try { window.localStorage.setItem('lorcana-card-size', String(cardSize)) } catch { /* Optional display preference. */ }
   }, [cardSize])
 
   useEffect(() => {
     soundEnabledRef.current = soundEnabled
-    window.localStorage.setItem('lorcana-valuable-sound', soundEnabled ? 'on' : 'off')
+    try { window.localStorage.setItem('lorcana-valuable-sound', soundEnabled ? 'on' : 'off') } catch { /* Session only. */ }
     if (!soundEnabled) return
     const unlockAudio = () => { void prepareValuableCardSound() }
     window.addEventListener('pointerdown', unlockAudio, { once: true })
@@ -581,17 +581,13 @@ function CollectionDashboard({ session, activeView, setActiveView }: { session: 
     await supabase.auth.signOut({ scope: 'local' })
   }
 
-  const activeViewLabel = viewLabels[activeView]
+  const page = useCardWindow(activeView === 'collection' && collectionMode === 'cards' ? visibleEntries : [], 'collection', JSON.stringify([filters, sort, finish]))
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div className="brand-lockup compact">
-          <span className="brand-mark"><img src={`${import.meta.env.BASE_URL}ink-icons/amethyst.png`} alt="" width="30" height="30" /></span>
-          <div><a className="app-brand-name" href="/" aria-label="MiTinta, inicio">MiTinta</a><strong className="current-view-label">{activeViewLabel}<i title="Sincronización activa" aria-label="Sincronización activa" /></strong></div>
-        </div>
-          <nav className="view-tabs desktop-view-tabs" aria-label="Navegación principal"><AppNavigation view={activeView} onNavigate={setActiveView} /></nav>
-        <div className="header-actions"><ThemeToggle /><AccountMenu
+      <AppNavigation view={activeView} onNavigate={setActiveView} onAddCopy={addCopy}
+        ownershipForCard={ownershipForCard}
+        account={<AccountMenu
           email={session.user.email ?? ''}
           onAIConnections={() => setAIConnectionsOpen(true)}
           soundEnabled={soundEnabled}
@@ -602,55 +598,53 @@ function CollectionDashboard({ session, activeView, setActiveView }: { session: 
           }}
           onDeleteAccount={() => void deleteAccount()}
           onSignOut={() => void supabase.auth.signOut()}
-        /></div>
-      </header>
-
-      <main className={`collection-main view-${activeView}`}>
-        {activeView === 'collection' && <section className="view-navigation">
-
-          {activeView === 'collection' && <CollectionActions canImport={catalogMetadata.length > 0} canExport={entries.length > 0}
-            onImport={() => { setStarterImportMessage(''); setStarterImporterOpen(true) }} onExport={downloadDreambornCsv} />}
-
-        </section>}
-
+        />} />
+      <BrowsePosition mode={collectionMode} />
+      <main className={`collection-main view-${activeView}`} tabIndex={-1}>
         {error && <p className="notice error">No se pudo actualizar la colección: {error}</p>}
         {activeView === 'collection' && starterImportMessage && <p className="notice success" role="status">{starterImportMessage}</p>}
         {loading && activeView === 'collection' ? <LoadingScreen /> : activeView === 'collection' ? <>
+          <header className="shelf-summary">
+            <div className="shelf-heading"><h1>Mi colección</h1><StoryBook /></div>
           <section className="collection-overview" aria-label="Resumen de la colección">
-            <Stat label="Cartas distintas" value={stats.unique.toLocaleString('es-ES')} />
-            <Stat label="Copias totales" value={stats.copies.toLocaleString('es-ES')} />
+            <Stat label="Cartas distintas" value={stats.unique.toLocaleString('es-ES', { useGrouping: true })} />
+            <Stat label="Copias totales" value={stats.copies.toLocaleString('es-ES', { useGrouping: true })} />
             <Stat label="Valor estimado" value={stats.value.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })} />
           </section>
 
+          </header>
           <div className="collection-modebar">
             <div className="collection-mode-switch" role="group" aria-label="Organizar colección">
-              <button className={collectionMode === 'cards' ? 'active' : ''} onClick={() => setCollectionMode('cards')}><Layers3 aria-hidden="true" />Cartas</button>
-              <button className={collectionMode === 'sets' ? 'active' : ''} onClick={() => setCollectionMode('sets')}><Rows3 aria-hidden="true" />Por sets</button>
+              <button className={collectionMode === 'cards' ? 'active' : ''} aria-pressed={collectionMode === 'cards'} onClick={() => setCollectionMode('cards')}><Layers3 aria-hidden="true" />Cartas</button>
+              <button className={collectionMode === 'sets' ? 'active' : ''} aria-pressed={collectionMode === 'sets'} onClick={() => setCollectionMode('sets')}><Rows3 aria-hidden="true" />Por edición</button>
             </div>
-            <p>{collectionMode === 'cards' ? 'Gestiona copias y acabados' : 'Progreso, master set y cartas pendientes'}</p>
+            <CollectionActions canImport={catalogMetadata.length > 0} canExport={entries.length > 0}
+            onImport={() => { setStarterImportMessage(''); setStarterImporterOpen(true) }} onExport={downloadDreambornCsv} />
           </div>
 
           {collectionMode === 'cards' ? <>
           <section className="collection-tools" aria-label="Filtros de colección">
-          <CardFilterBar cards={collectionFilterCards} filters={filters} onFiltersChange={setFilters} sort={sort} sortOptions={COLLECTION_SORT_OPTIONS} onSortChange={(value) => setSort(value as CollectionSortMode)} resultCount={visibleEntries.length} totalCount={entries.length} extraActiveCount={finish === 'ALL' ? 0 : 1} extraActiveLabel={finish === 'FOIL' ? 'Acabado: Foil' : 'Acabado: Normal'} onReset={() => setFinish('ALL')} specificControls={<div className="specific-filter-control"><span>Acabado</span><div>{(['ALL', 'NORMAL', 'FOIL'] as FinishFilter[]).map((value) => <button key={value} className={finish === value ? 'active' : ''} onClick={() => setFinish(value)}>{value === 'ALL' ? 'Todos' : value === 'NORMAL' ? 'Normal' : 'Foil'}</button>)}</div></div>} />
-          <div className="display-strip">
+          <CardFilterBar tools={<div className="display-strip">
             <span><SlidersHorizontal aria-hidden="true" />Tamaño</span>
             <div className="zoom-control" aria-label="Tamaño de las cartas">
               <button type="button" onClick={() => setCardSize((current) => Math.max(CARD_SIZE_MIN, current - CARD_SIZE_STEP))} disabled={cardSize === CARD_SIZE_MIN} title="Reducir cartas" aria-label="Reducir cartas"><ZoomOut /></button>
-              <input type="range" min={CARD_SIZE_MIN} max={CARD_SIZE_MAX} step={CARD_SIZE_STEP} value={cardSize} onChange={(event) => setCardSize(Number(event.target.value))} aria-label="Tamaño de las cartas" aria-valuetext={`${cardSize} píxeles`} />
+              <input type="range" min={CARD_SIZE_MIN} max={CARD_SIZE_MAX} step={5} value={cardSize} onChange={(event) => setCardSize(Number(event.target.value))} aria-label="Tamaño de las cartas" aria-valuetext={`${cardSize} píxeles de referencia`} />
               <button type="button" onClick={() => setCardSize((current) => Math.min(CARD_SIZE_MAX, current + CARD_SIZE_STEP))} disabled={cardSize === CARD_SIZE_MAX} title="Aumentar cartas" aria-label="Aumentar cartas"><ZoomIn /></button>
             </div>
-          </div>
+          </div>}
+            cards={collectionFilterCards} filters={filters} onFiltersChange={setFilters} sort={sort} sortOptions={COLLECTION_SORT_OPTIONS} onSortChange={(value) => setSort(value as CollectionSortMode)} resultCount={visibleEntries.length} totalCount={entries.length} extraActiveCount={finish === 'ALL' ? 0 : 1} extraActiveLabel={finish === 'FOIL' ? 'Acabado: Foil' : 'Acabado: Normal'} onReset={() => setFinish('ALL')} specificControls={<div className="specific-filter-control"><span>Acabado</span><div>{(['ALL', 'NORMAL', 'FOIL'] as FinishFilter[]).map((value) => <button key={value} className={finish === value ? 'active' : ''} onClick={() => setFinish(value)}>{value === 'ALL' ? 'Todos' : value === 'NORMAL' ? 'Normal' : 'Foil'}</button>)}</div></div>} />
+
           </section>
 
           {visibleEntries.length === 0 ? (
             <section className="empty-state"><Sparkles aria-hidden="true" /><h2>{entries.length ? 'No hay cartas con estos filtros' : 'Tu colección está esperando'}</h2><p>{entries.length ? 'Prueba otras opciones o limpia los filtros activos.' : 'Escanea una carta desde la aplicación Android para verla aquí.'}</p></section>
           ) : (
             <section className="card-grid" aria-label="Cartas de la colección" style={{ '--card-size': `${cardSize}px` } as CSSProperties}>
-              {visibleEntries.map((entry) => {
+              {page.items.map((entry) => {
                 const key = collectionEntryKey(entry)
                 return <CollectionCard key={key} entry={entry} onChange={changeQuantity} onOpen={setSelectedEntry} isNew={newEntryKeys.has(key)} trend={priceTrendFor(priceHistory[key])} />
               })}
+              {page.loader}
             </section>
           )}
           </> : <SetCollectionView entries={entries} ownershipForCard={ownershipForCard} onAddCopy={addCopy} />}
@@ -661,7 +655,6 @@ function CollectionDashboard({ session, activeView, setActiveView }: { session: 
       {arrivalCelebration && <ScanArrivalCelebration key={arrivalCelebration.nonce} entry={arrivalCelebration.entry} jackpot={arrivalCelebration.jackpot} />}
       {starterImporterOpen && <StarterDeckImporter catalog={catalogMetadata} busy={starterImportBusy} onClose={() => setStarterImporterOpen(false)} onImport={importStarterDeck} />}
       {aiConnectionsOpen && <AIConnections onClose={() => setAIConnectionsOpen(false)} />}
-      <nav className="app-bottom-nav" aria-label="Navegación principal"><AppNavigation view={activeView} onNavigate={setActiveView} /></nav>
     </div>
   )
 }
@@ -700,10 +693,11 @@ function AccountMenu({
     <div className={`account-menu${open ? ' open' : ''}`} ref={root}>
       <button className="account-menu-trigger" aria-label={`Menú de cuenta: ${email}`} onClick={() => setOpen((current) => !current)} aria-expanded={open} aria-haspopup="menu">
         <CircleUserRound aria-hidden="true" />
-        <span>{email}</span>
+        <span>Cuenta</span>
       </button>
       {open && (
         <div className="account-menu-panel" role="menu">
+          <div className="account-identity">{email}</div>
           <button type="button" role="menuitem" onClick={() => { setOpen(false); onAIConnections() }}><Bot aria-hidden="true" />Conexiones de IA</button>
           <button type="button" role="menuitem" onClick={() => { onToggleSound(); }}>
             {soundEnabled ? <Volume2 /> : <VolumeX />}
@@ -732,10 +726,10 @@ function CollectionCard({ entry, onChange, onOpen, isNew, trend }: { entry: Coll
         <span className={`finish-badge ${effectiveFinish.toLowerCase()}`}>{effectiveFinish === 'FOIL' ? 'Foil' : 'Normal'}</span>
       </button>
       <div className="card-copy">
-        <p className="card-set">{entry.set_code} · #{entry.collector_number}</p>
+        <p className="card-set">Ed. {entry.set_code} · #{entry.collector_number}</p>
         <h2>{entry.card_name}</h2>
         <p className="card-version">{entry.card_version || entry.set_name}</p>
-        <div className="card-meta"><span>{entry.rarity}</span><span>{entry.ink || 'Sin tinta'}</span></div>
+        <div className="card-meta"><span>{cardRarity(entry.rarity)}</span><span>{entry.ink || 'Sin tinta'}</span></div>
         <div className="card-footer">
           <span className="price-stack"><span className="price">{price == null ? 'Sin precio' : price.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}</span>{trend && <small className={trend.amount > 0 ? 'price-up' : 'price-down'}>{trend.amount > 0 ? '▲' : '▼'} {Math.abs(trend.percent).toLocaleString('es-ES', { maximumFractionDigits: 1 })}%</small>}</span>
           <div className="stepper" aria-label={`Cantidad de ${entry.card_name}`}>

@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Crimson Pro";
+  src: url('./art/crimson-pro.ttf') format('truetype');
+  font-weight: 200 900;
+  font-display: swap;
+}
+.story-mark { display:inline-grid; flex:none; width:max-content; justify-items:center; align-items:center; color:var(--gold); text-decoration:none; line-height:1 }
+.story-mark strong { display:flex; gap:3px; align-items:center; font:650 30px/.95 var(--font-story); letter-spacing:-.025em }
+.story-mark strong svg { width:.95em; height:.95em }
+.story-mark > span { display:flex; align-items:center; gap:5px; font:650 8px/1.2 var(--font-ui); text-transform:uppercase; letter-spacing:.24em; margin-top:5px }
+.story-mark > span::before,.story-mark > span::after { content:''; height:1px; width:15px; background:currentColor; opacity:.72 }
+.story-sky { pointer-events:none; position:fixed; z-index:-1; inset:0; overflow:hidden; background:var(--paper) }
+.story-sky::before,.story-sky i { content:''; position:absolute; inset:0; pointer-events:none }
+.story-sky::before { background: url('./art/sky.webp') center top / 100% 100% no-repeat; mix-blend-mode:screen; opacity:.65; mask-image:linear-gradient(180deg,#000 0%,transparent 42%,transparent 72%,#0009 100%) }
+.story-sky i { inset:-12%; background:radial-gradient(ellipse 32% 42% at 20% 14%,#7850e633,transparent),radial-gradient(ellipse 36% 46% at 80% 18%,#107bb326,transparent); animation:ink-tide 18s ease-in-out infinite alternate }
+.story-sky i:nth-child(2) { background:radial-gradient(ellipse 24% 32% at 65% 72%,#24468d18,transparent); animation-direction:alternate-reverse }
+:root[data-theme="light"] .story-sky::before { mix-blend-mode:normal; opacity:.08; filter:invert(1) hue-rotate(174deg) }
+:root[data-theme="light"] .story-sky i { opacity:.42 }
+.story-glint { width:1em; height:1em; flex:none; color:var(--gold) }
+.story-book { display:block; object-fit:contain; height:auto; pointer-events:none; mix-blend-mode:screen; mask-image:radial-gradient(ellipse at center,#000 49%,transparent 77%); animation:story-breath 6s ease-in-out infinite alternate }
+:root[data-theme=light] .story-book { mix-blend-mode:normal; mask-image:radial-gradient(ellipse at center,#000 39%,transparent 71%) }
+.story-jewel { object-fit:contain; pointer-events:none }
+@keyframes ink-tide { to { transform:translate3d(4%,2%,0) scale(1.05) } }
+@keyframes story-breath { to { transform:translateY(-2.2%) } }
+@media(prefers-reduced-motion:reduce) { .story-book,.story-sky i { animation:none } }

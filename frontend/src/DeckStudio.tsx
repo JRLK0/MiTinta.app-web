@@ -3,7 +3,7 @@ import { checkedQuantity, readImportFile, validateImportText, storageError } fro
 import { buildFormatChecker, formatName, replaceDeckPrinting, type DeckFormat } from './deckFormat'
 import './deckFormat.css'
 import { availableDeckCatalog } from './deckCatalog'
-import { deckLibrarySummary } from './deckLibrary'
+import { deckLibrarySummary, matchesLibraryDeck, type LibraryFilter } from './deckLibrary'
 import { loadAllPages } from './pagination'
 import './deckLibrary.css'
 import { DeckInkCrest } from './DeckInkCrest'
@@ -12,12 +12,12 @@ import { ThemeToggle } from '../../shared/ThemeToggle'
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import {
-  ArrowLeft, ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronDown, CircleAlert, ClipboardPaste, Download, Eye, EyeOff,
-  FileDown, FileUp, Link2, Minus, Plus, Save, Sparkles, Trash2, X,
+  ArrowLeft, ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronDown, CircleAlert, ClipboardPaste, Download, Eye, EyeOff, Ellipsis, Pencil,
+  FileDown, FileUp, Link2, Minus, Plus, Save, Search, Sparkles, Trash2, X,
 } from 'lucide-react'
 import { cardTitle, loadCatalog, type CatalogCard } from './catalog'
 import { CardFilterBar, COMMON_SORT_OPTIONS } from './CardFilterBar'
-import { CardViewer, type AddCopy, type OwnershipForCard, type ViewerCard } from './CardViewer'
+import { CardViewer, type AddCopy, type OwnershipForCard, type ViewerCard } from './CardDialog'
 import { EMPTY_CARD_FILTERS, INK_OPTIONS, filterCards, sortCards, type CardFilterState, type CommonSortMode, type FilterableCard } from './cardFilters'
 import { parseDeck } from './deckImport'
 import { analyzeDeck, type DeckAnalyticsEntry } from './deckAnalytics'
@@ -108,6 +108,10 @@ export function DeckStudio({ session, collection, ownershipForCard, onAddCopy }:
   const [catalogError, setCatalogError] = useState('')
   const [loadingCatalog, setLoadingCatalog] = useState(true)
   const [decks, setDecks] = useState<Deck[]>([])
+  const [libraryQuery, setLibraryQuery] = useState('')
+  const [libraryFilter, setLibraryFilter] = useState<LibraryFilter>('all')
+  const matchingDecks = useMemo(() => decks.filter(deck => matchesLibraryDeck(deck, libraryFilter, libraryQuery)),
+    [decks, libraryFilter, libraryQuery])
   const { view: routeView, editor: editorRoute } = useAppLocation()
   const [screen, setScreen] = useState<'library' | 'format' | 'editor'>('library')
   const loadedEditorRoute = useRef<string | null>(null)
@@ -477,42 +481,83 @@ export function DeckStudio({ session, collection, ownershipForCard, onAddCopy }:
   const priceSummary = useMemo(() => buildDeckPriceSummary(collection, entries), [collection, entries])
 
   if (screen === 'library') return <section className="deck-library-page" aria-label="Mis mazos">
-    <header className="deck-library-header"><div><h1>Mis mazos</h1><p>Elige un mazo para verlo y editarlo.</p></div><button className="save-command" onClick={newDeck}><Plus />Nuevo mazo</button></header>
+    <header className="deck-library-header">
+      <h1>Mis mazos</h1>
+      <button className="save-command" onClick={newDeck}><Plus />Nuevo mazo</button>
+    </header>
+    {!libraryLoading && decks.length > 0 && <div className="deck-finder">
+      <div className="filter-search">
+        <Search aria-hidden="true" />
+        <input aria-label="Buscar en mis mazos" value={libraryQuery} placeholder="Buscar en mis mazos"
+          onKeyDown={event => { if (event.key === 'Escape') setLibraryQuery('') }}
+          onChange={event => setLibraryQuery(event.target.value)} />
+        {libraryQuery && <button className="clear-search" aria-label="Borrar búsqueda de mazos" onClick={() => setLibraryQuery('')}><X /></button>}
+      </div>
+      <div role="group" aria-label="Filtrar por formato">
+        {(['all', 'core', 'infinity', 'unset'] as const).map(value => {
+          const count = decks.filter(deck => matchesLibraryDeck(deck, value, '')).length
+          if (!count && value === 'unset' && libraryFilter !== value) return null
+          return <button key={value} onClick={() => setLibraryFilter(value)} aria-pressed={libraryFilter === value}>
+            {value === 'all' ? 'Todos' : value === 'unset' ? 'Sin formato' : formatName(value)} <span>{count}</span>
+          </button>
+        })}
+      </div>
+    </div>}
     {isDirty && <div className="deck-resume"><div><strong>{name}</strong><span>Tienes un borrador sin guardar.</span></div><button onClick={() => setRouteParameter('editor', activeId ?? (format ? 'draft' : 'new'))}>Continuar borrador<ArrowRight /></button></div>}
     {message && <p className="notice" role="status">{message}</p>}
     {libraryError && <div className="notice error" role="alert">No se pudieron cargar todos los datos: {libraryError}<button onClick={() => void loadDecks()}>Reintentar</button></div>}
-    {libraryLoading ? <p className="deck-library-loading" role="status">Cargando tus mazos…</p> : decks.length ? <div className="deck-library-grid">{decks.map(deck => {
+    {libraryLoading ? <p className="deck-library-loading" role="status">Cargando tus mazos…</p> : matchingDecks.length ? <div className="deck-library-grid">{matchingDecks.map(deck => {
       const summary = deckLibrarySummary(libraryEntries.filter(entry => entry.deck_id === deck.id))
       return <button key={deck.id} className="deck-library-card" onClick={() => void openDeck(deck)} disabled={openingId !== null} aria-label={`Abrir y editar ${deck.name}`}>
         <div className="deck-library-art"><div className="deck-library-previews" aria-hidden="true">{!libraryError && summary.previews.map(entry => <img key={entry.card_id} src={entry.image_url!} alt="" loading="lazy" />)}{!summary.previews.length && <BookOpen />}</div>{!libraryError && <DeckInkCrest inks={summary.inks} baseInks={summary.baseInks} />}</div>
-        <div className="deck-library-copy"><div className="deck-library-meta"><span>{deck.format ? formatName(deck.format) : 'Formato pendiente'}</span><span>{deck.is_public ? <><Eye />Público</> : <><EyeOff />Privado</>}</span></div><h2>{deck.name}</h2>{deck.description && <p>{deck.description}</p>}<div className="deck-library-footer"><span>{libraryError ? 'Resumen no disponible' : `${summary.total} cartas · ${summary.latestSet ? `Hasta el set ${summary.latestSet}` : summary.total ? 'Set especial' : 'Sin cartas'}`}</span><ArrowRight aria-hidden="true" /></div>{openingId === deck.id && <span role="status">Abriendo mazo…</span>}</div>
+        <div className="deck-library-copy"><div className="deck-library-meta"><span>{deck.format ? formatName(deck.format) : 'Formato pendiente'}</span><span>{deck.is_public ? <><Eye />Público</> : <><EyeOff />Privado</>}</span></div><h2>{deck.name}</h2>{deck.description && <p>{deck.description}</p>}<div className="deck-library-footer"><span>{libraryError ? 'Resumen no disponible' : `${summary.total} cartas · ${summary.latestSet ? `Hasta la edición ${summary.latestSet}` : summary.total ? 'Edición especial' : 'Sin cartas'}`}</span><ArrowRight aria-hidden="true" /></div>{openingId === deck.id && <span role="status">Abriendo mazo…</span>}</div>
       </button>
-    })}</div> : !libraryError && <div className="deck-library-empty"><BookOpen /><h2>Tu primer mazo empieza aquí</h2><p>Elige su formato y añade cartas o importa una lista.</p><button className="save-command" onClick={newDeck}><Plus />Crear mi primer mazo</button></div>}
+    })}</div> : decks.length ? <div className="deck-library-empty">
+      <Search aria-hidden="true"/><h2>No hay mazos con esos filtros</h2>
+      <button className="text-command" onClick={() => { setLibraryFilter('all'); setLibraryQuery('') }}>Ver todos mis mazos</button>
+    </div> : !libraryError && <div className="deck-library-empty"><BookOpen /><h2>Tu primer mazo empieza aquí</h2><p>Elige su formato y añade cartas o importa una lista.</p><button className="save-command" onClick={newDeck}><Plus />Crear mi primer mazo</button></div>}
   </section>
 
   if (screen === 'format') return <section className="deck-format-page">
     <button className="deck-back" onClick={() => setRouteParameter('editor', null)}><ArrowLeft />Mis mazos</button>
     <div className="deck-format-intro"><h1>¿Qué formato quieres construir?</h1><p>El formato determina qué cartas puedes añadir. Podrás cambiarlo en el editor.</p></div>
-    <div className="deck-format-choices"><button onClick={() => chooseFormat('core')}><span>Core</span><p>Construye con las ediciones vigentes y las reimpresiones válidas.</p><strong>Crear en Core<ArrowRight /></strong></button><button onClick={() => chooseFormat('infinity')}><span>Infinity</span><p>Construye con cartas de todos los sets, respetando la lista de prohibidas.</p><strong>Crear en Infinity<ArrowRight /></strong></button></div>
+    <div className="deck-format-choices"><button onClick={() => chooseFormat('core')}><span>Core</span><p>Construye con las ediciones vigentes y las reimpresiones válidas.</p><strong>Crear en Core<ArrowRight /></strong></button><button onClick={() => chooseFormat('infinity')}><span>Infinity</span><p>Construye con cartas de todas las ediciones, respetando la lista de prohibidas.</p><strong>Crear en Infinity<ArrowRight /></strong></button></div>
   </section>
 
   return (
     <section ref={workspace} className="studio-shell deck-workspace">
-      <div className="deck-editor-navigation"><button className="deck-back" onClick={() => setRouteParameter('editor', null)}><ArrowLeft />Mis mazos</button><span>{activeId ? 'Editar mazo' : 'Nuevo mazo'}</span></div>
-
       <div className="deck-editor">
-        <div className="deck-editor-head">
-          <div className="deck-fields"><label className="deck-name-label" htmlFor="deck-name">Nombre del mazo<input id="deck-name" className="deck-title-input" value={name} onChange={(event) => setName(event.target.value)} maxLength={80} aria-describedby="deck-name-help" placeholder="Escribe el nombre de tu mazo" /></label><span id="deck-name-help" className="deck-name-help">Cambia el nombre y pulsa Guardar.</span><span className={`deck-save-state${isDirty ? ' dirty' : ''}`}>{isDirty ? 'Cambios sin guardar' : 'Guardado'}</span></div>
+        <header className="deck-editor-head">
+          <div className="deck-editor-navigation">
+            <button type="button" className="deck-back" onClick={() => setRouteParameter('editor', null)}><ArrowLeft /><span className="deck-explicit-back">Mis mazos</span></button>
+            <span className={`deck-save-state${isDirty ? ' dirty' : ''}`} role="status">{isDirty ? 'Sin guardar' : activeId ? 'Guardado' : 'Nuevo mazo'}</span>
+          </div>
+          <div className="deck-fields">
+            <label className="deck-name-label" htmlFor="deck-name">
+              <input id="deck-name" className="deck-title-input" aria-label="Nombre del mazo" value={name}
+                onChange={event => setName(event.target.value)} maxLength={80} placeholder="Nombre del mazo" />
+              <Pencil aria-hidden="true" />
+            </label>
+          </div>
           <div className="deck-commands">
-            <button className="import-command" onClick={openImporter}><FileUp />Importar</button>
-            <details className="deck-options"><summary>Opciones<ChevronDown /></summary><div className="deck-options-panel"><label>Descripción<input value={description} onChange={(event) => setDescription(event.target.value)} maxLength={1000} placeholder="Añade una descripción…" /></label>            <button className="icon-command" onClick={downloadDeck} disabled={entries.length === 0} title="Exportar mazo" aria-label="Exportar mazo"><Download />Exportar lista</button>
-            <button className={`icon-command${isPublic ? ' active' : ''}`} onClick={() => setIsPublic((value) => !value)} title={isPublic ? 'Hacer privado' : 'Hacer público'} aria-label={isPublic ? 'Hacer privado' : 'Hacer público'}>{isPublic ? <Eye /> : <EyeOff />}{isPublic ? 'Hacer privado' : 'Hacer público'}</button>
-            {activeId && isPublic && <button className="icon-command" onClick={() => void copyShareLink()} title="Copiar enlace" aria-label="Copiar enlace"><Link2 />Copiar enlace</button>}
-            {activeId && <button className="icon-command danger" onClick={() => void deleteDeck()} title="Eliminar mazo" aria-label="Eliminar mazo"><Trash2 />Eliminar mazo</button>}
-</div></details>
+            <details className="deck-options">
+              <summary aria-label="Opciones de mazo" title="Opciones de mazo"><Ellipsis /><span>Opciones</span></summary>
+              <div className="deck-options-panel">
+                <label>Descripción<input value={description} onChange={event => setDescription(event.target.value)} maxLength={1000} placeholder="Añade una descripción…" /></label>
+                <button className="icon-command" onClick={event => {
+                  const panel = event.currentTarget.closest('details')
+                  if (panel) panel.open = false
+                  openImporter()
+                }}><FileUp />Importar mazo</button>
+                <button className="icon-command" onClick={downloadDeck} disabled={entries.length === 0} title="Exportar mazo" aria-label="Exportar mazo"><Download />Exportar lista</button>
+                <button className={`icon-command${isPublic ? ' active' : ''}`} onClick={() => setIsPublic(value => !value)} title={isPublic ? 'Hacer privado' : 'Hacer público'} aria-label={isPublic ? 'Hacer privado' : 'Hacer público'}>{isPublic ? <Eye /> : <EyeOff />}{isPublic ? 'Hacer privado' : 'Hacer público'}</button>
+                {activeId && isPublic && <button className="icon-command" onClick={() => void copyShareLink()} title="Copiar enlace" aria-label="Copiar enlace"><Link2 />Copiar enlace</button>}
+                {activeId && <button className="icon-command danger" onClick={() => void deleteDeck()} title="Eliminar mazo" aria-label="Eliminar mazo"><Trash2 />Eliminar mazo</button>}
+              </div>
+            </details>
             <button className="save-command" onClick={() => void saveDeck()} disabled={saving}><Save />{saving ? 'Guardando' : 'Guardar'}</button>
           </div>
-        </div>
+        </header>
         <div className="deck-build-toolbar"><FormatSelector value={format} onChange={setFormat} /><span className="deck-total"><strong>{rules.total}</strong> / 60 cartas</span><details className="deck-insights"><summary aria-label="Estado y estadísticas">Estado<span className="deck-insights-long-label"> y estadísticas</span><ChevronDown /></summary><div className="deck-insights-panel">
 
         <div className="deck-overview" aria-label="Estado del mazo">
@@ -577,7 +622,7 @@ export function DeckStudio({ session, collection, ownershipForCard, onAddCopy }:
 
         </div>
       </div>
-      {importOpen && <div className="deck-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setImportOpen(false) }}><section className="deck-import-modal" role="dialog" aria-modal="true" aria-labelledby="import-title"><header><div className="modal-icon"><FileUp /></div><div><p className="eyebrow">Añadir una lista</p><h2 id="import-title">Importar mazo</h2></div><button className="modal-close" onClick={() => setImportOpen(false)} aria-label="Cerrar importación"><X /></button></header><p className="import-intro">Pega una lista desde Dreamborn, InkDecks u otra web. También puedes subir un archivo <b>.txt</b> o <b>.csv</b>.</p><FormatSelector value={importFormat} onChange={setImportFormat} /><div className="import-source-actions"><button onClick={() => void pasteFromClipboard()} disabled={readingClipboard}><ClipboardPaste />{readingClipboard ? 'Leyendo…' : 'Pegar del portapapeles'}</button><label><FileUp />Elegir archivo<input type="file" accept=".txt,.csv" onChange={(event) => void importFile(event)} hidden /></label></div><label className="import-text-label"><span>Lista de cartas</span><small>Formato: cantidad + nombre de la carta</small><textarea autoFocus value={importText} onChange={(event) => { try { validateImportText(event.target.value); setImportText(event.target.value); setImportError('') } catch (error) { setImportError((error as Error).message) } }} placeholder={'4 Mickey Mouse - Brave Little Tailor\n4 Lumpy - Hunny Druid'} aria-label="Lista para importar" /></label>{importError && <p className="import-error" role="alert"><CircleAlert />{importError}</p>}<div className="import-example"><strong>Ejemplo compatible</strong><code>4 Mickey Mouse - Brave Little Tailor</code></div><footer><span>Al importar, se reemplazará la lista actual.</span><div><button className="cancel-command" onClick={() => setImportOpen(false)}>Cancelar</button><button className="save-command" onClick={submitImport} disabled={!importText.trim() || !importFormat || loadingCatalog || !!catalogError}><FileUp />Importar lista</button></div></footer></section></div>}
+      {importOpen && <div className="deck-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setImportOpen(false) }}><section className="deck-import-modal" role="dialog" aria-modal="true" aria-labelledby="import-title"><header><div className="modal-icon"><FileUp /></div><div><h2 id="import-title">Importar mazo</h2></div><button className="modal-close" onClick={() => setImportOpen(false)} aria-label="Cerrar importación"><X /></button></header><p className="import-intro">Pega una lista desde Dreamborn, InkDecks u otra web. También puedes subir un archivo <b>.txt</b> o <b>.csv</b>.</p><FormatSelector value={importFormat} onChange={setImportFormat} /><div className="import-source-actions"><button onClick={() => void pasteFromClipboard()} disabled={readingClipboard}><ClipboardPaste />{readingClipboard ? 'Leyendo…' : 'Pegar del portapapeles'}</button><label><FileUp />Elegir archivo<input type="file" accept=".txt,.csv" onChange={(event) => void importFile(event)} hidden /></label></div><label className="import-text-label"><span>Lista de cartas</span><small>Formato: cantidad + nombre de la carta</small><textarea autoFocus value={importText} onChange={(event) => { try { validateImportText(event.target.value); setImportText(event.target.value); setImportError('') } catch (error) { setImportError((error as Error).message) } }} placeholder={'4 Mickey Mouse - Brave Little Tailor\n4 Lumpy - Hunny Druid'} aria-label="Lista para importar" /></label>{importError && <p className="import-error" role="alert"><CircleAlert />{importError}</p>}<div className="import-example"><strong>Ejemplo compatible</strong><code>4 Mickey Mouse - Brave Little Tailor</code></div><footer><span>Al importar, se reemplazará la lista actual.</span><div><button className="cancel-command" onClick={() => setImportOpen(false)}>Cancelar</button><button className="save-command" onClick={submitImport} disabled={!importText.trim() || !importFormat || loadingCatalog || !!catalogError}><FileUp />Importar lista</button></div></footer></section></div>}
       {selectedCard && <CardViewer card={selectedCard} canToggleFoil={selectedCard.foilPriceEur != null} ownershipForCard={ownershipForCard} onAddCopy={onAddCopy} onClose={() => setSelectedCard(null)} />}
     </section>
   )
@@ -610,5 +655,5 @@ export function PublicDeck({ deckId }: { deckId: string }) {
   if (!deck) return <main className="public-deck-state"><Sparkles className="pulse" /><span>Abriendo mazo</span></main>
   const rules = validateDeck(entries)
   const deckValue = entries.reduce((sum, entry) => sum + (entry.normal_price_eur ?? 0) * entry.quantity, 0)
-  return <main className="public-deck-page"><header><a href={import.meta.env.BASE_URL}><img src={`${import.meta.env.BASE_URL}ink-icons/amethyst.png`} alt="" width="25" height="25" />MiTinta</a><div className="header-actions"><ThemeToggle /><button className="save-command" onClick={exportText}><Download />Descargar</button></div></header><section className="public-deck-hero"><div><p className="eyebrow">Mazo compartido{deck.format ? ` · ${formatName(deck.format)}` : ' · Formato sin especificar'}</p><h1>{deck.name}</h1><p>{deck.description}</p></div><div className="public-deck-stats"><span><b>{rules.total}</b> cartas</span><span><b>{entries.length}</b> distintas</span><span><b>{rules.inks.length}</b> tintas</span><span><b>{deckValue.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}</b> valor</span></div></section><DeckAnalysis entries={entries} publicView /><section className="public-card-grid">{entries.map((entry) => <article key={entry.card_id}><button className="public-card-preview" onClick={() => setSelectedCard({ name: entry.card_name, version: entry.card_version, imageUrl: entry.image_url, setCode: entry.set_code, collectorNumber: entry.collector_number, ink: entry.ink, normalPriceEur: entry.normal_price_eur, foilPriceEur: entry.foil_price_eur })} aria-label={`Ver ${entry.card_name}, ${entry.card_version}`}>{entry.image_url && <img src={entry.image_url} alt={cardTitle({ name: entry.card_name, version: entry.card_version })} />}</button><b>{entry.quantity}x</b><div><strong>{entry.card_name}</strong><span>{entry.card_version}</span></div></article>)}</section>{selectedCard && <CardViewer card={selectedCard} canToggleFoil={selectedCard.foilPriceEur != null} onClose={() => setSelectedCard(null)} />}</main>
+  return <main className="public-deck-page"><header><a href={import.meta.env.BASE_URL}><img src={`${import.meta.env.BASE_URL}ink-icons/amethyst.png`} alt="" width="25" height="25" />MiTinta</a><div className="header-actions"><ThemeToggle /><button className="save-command" onClick={exportText}><Download />Descargar</button></div></header><section className="public-deck-hero"><div><h1>{deck.name}</h1><p className="public-deck-format">Mazo compartido{deck.format ? ` · ${formatName(deck.format)}` : ' · Formato sin especificar'}</p><p>{deck.description}</p></div><div className="public-deck-stats"><span><b>{rules.total}</b> cartas</span><span><b>{entries.length}</b> distintas</span><span><b>{rules.inks.length}</b> tintas</span><span><b>{deckValue.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}</b> valor</span></div></section><DeckAnalysis entries={entries} publicView /><section className="public-card-grid">{entries.map((entry) => <article key={entry.card_id}><button className="public-card-preview" onClick={() => setSelectedCard({ name: entry.card_name, version: entry.card_version, imageUrl: entry.image_url, setCode: entry.set_code, collectorNumber: entry.collector_number, ink: entry.ink, normalPriceEur: entry.normal_price_eur, foilPriceEur: entry.foil_price_eur })} aria-label={`Ver ${entry.card_name}, ${entry.card_version}`}>{entry.image_url && <img src={entry.image_url} alt={cardTitle({ name: entry.card_name, version: entry.card_version })} />}</button><b>{entry.quantity}x</b><div><strong>{entry.card_name}</strong><span>{entry.card_version}</span></div></article>)}</section>{selectedCard && <CardViewer card={selectedCard} canToggleFoil={selectedCard.foilPriceEur != null} onClose={() => setSelectedCard(null)} />}</main>
 }

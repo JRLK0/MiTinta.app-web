@@ -7,49 +7,54 @@
 web
 
 ## Users
-Coleccionistas de Disney Lorcana que hablan español. Abren sobres en la mesa, escanean cada carta con el móvil Android y después, en el ordenador o en el propio móvil, revisan qué tienen, qué les falta para completar un set, cuánto vale su colección y qué mazos pueden montar con sus cartas.
+
+Coleccionistas de Disney Lorcana que hablan español. Abren sobres y escanean cartas en Android. En el móvil o el ordenador buscan una edición concreta, revisan qué les falta para completar un álbum y preparan mazos con las cartas que tienen.
 
 ## Product Purpose
-MiTinta mantiene una colección personal de Lorcana sincronizada entre la app Android (escáner) y la web (gestión). Éxito: que registrar una carta cueste un gesto y que la web responda al instante a "¿la tengo?", "¿qué me falta?" y "¿cuánto vale?".
+
+MiTinta mantiene una colección personal sincronizada entre Android y la web. El coleccionista puede identificar una carta, registrar copias normales y foil, consultar su valor orientativo y saber qué necesita para completar una edición o un mazo.
 
 ## Positioning
-La carta escaneada en el móvil aparece en la web en tiempo real, con aviso y sonido cuando es valiosa. El reconocimiento ocurre en el dispositivo y la imagen de la cámara nunca sale de él. El visor reproduce el acabado foil de cada carta con máscaras por perfil de foil.
+
+Una carta escaneada en Android puede aparecer en la web en tiempo real, con aviso y sonido para cartas valiosas. El reconocimiento se realiza en el dispositivo. El visor web reproduce el acabado foil con máscaras específicas de cada perfil.
 
 ## Operating Context
-- Escaneo con cámara y OCR en Android, sin guardar ni enviar imágenes.
-- Sincronización con Supabase (cuenta por correo y contraseña) y canal en tiempo real sobre `collection_entries`.
-- Catálogo y datos de cartas de Lorcast; precios orientativos en euros de archivos públicos de Cardmarket.
-- Exportación a Dreamborn (CSV) y listas de faltantes para Cardmarket (copiar o descargar).
-- Importación de mazos iniciales comprados con listas de LorcanaJSON.
+
+- La portada está en `/`, la aplicación en `/collection/` y la política en `/privacy/`. El sitio principal es [mitinta.app](https://mitinta.app/).
+- [MiTinta para Android](https://play.google.com/store/apps/details?id=com.jorge.lorcanalector) está disponible en Google Play. El 27 de diciembre de 2026 a las 11:28, hora peninsular española, Play Console mostraba la versión 1.0.24 (código 25) en producción al 100 %.
+- Android reconoce las cartas mediante OCR sin guardar ni enviar imágenes de la cámara. Supabase gestiona el acceso por correo y contraseña y la sincronización en tiempo real de `collection_entries`.
+- Lorcast aporta datos e imágenes de las cartas. Los archivos públicos de Cardmarket proporcionan precios orientativos en euros. Las listas de mazos iniciales proceden de LorcanaJSON.
 
 ## Capabilities and Constraints
-- Web: colección (cartas o por sets con progreso y master set), catálogo completo, estudio de mazos con enlace público, visor de carta con foil, importador de mazos iniciales, exportaciones, borrado de cuenta.
-- Filtros comunes en Colección, Catálogo y Mazos: búsqueda, tintas, rarezas, tipos, costes 1 a 8 y 9+, precio y ordenación; OR dentro del grupo y AND entre grupos.
-- Rutas publicadas en GitHub Pages: `/` portada, `/collection/` app, `/privacy/` política. Se mantienen.
-- La app Android no está publicada en Google Play todavía: la portada la presenta como "Próximamente en Google Play", sin enlace ni APK.
-- Producto gratuito, sin anuncios, suscripciones ni compras.
+
+- Catálogo y Álbumes se consultan sin cuenta. La web abre el catálogo al entrar en `/collection/` sin especificar vista. Mi colección y Mis mazos requieren iniciar sesión para gestionar datos propios. Un mazo compartido se puede consultar mediante su enlace público.
+- El buscador rápido abre la ficha de una carta. En las cartas con varias impresiones, el usuario elige la edición antes de modificar las copias.
+- La colección se consulta por cartas o por ediciones, con progreso y objetivo de colección completa o *master set*. Admite importar mazos iniciales, exportar CSV para Dreamborn y copiar o descargar listas de faltantes para Cardmarket.
+- Colección, Catálogo y el selector de cartas de Mazos comparten búsqueda, tintas, rarezas, tipos, costes de 1 a 8 y 9+, precio y ordenación. Basta con cumplir una opción dentro de cada grupo y deben cumplirse todos los grupos activos. Cada vista conserva su propio estado.
+- La cuenta permite gestionar conexiones de IA y solicitar el borrado de la cuenta. El producto es gratuito, sin anuncios, suscripciones ni compras.
 
 ## Brand Commitments
-- Nombre: **MiTinta**. La app Android y la política siguen nombrando "Lorcana Lector"; el texto legal no se cambia.
-- Web clara y luminosa, con acento amatista discreto (preferencia expresa del propietario del 4 de octubre de 2026; sustituye el tema oscuro anterior). Android mantiene su estética actual.
-- Iconos de tinta, rareza y coste: recursos oficiales de Disney Lorcana (`frontend/public/ink-icons/`), nunca aproximaciones.
-- Se permite usar arte de cartas en la portada pública siempre con el aviso visible: "Aplicación no oficial y no afiliada, respaldada ni aprobada por Disney o Ravensburger. Las imágenes, nombres y marcas pertenecen a sus respectivos titulares."
-- Voz: español directo y concreto, sin promesas promocionales engañosas.
+
+- La marca es **MiTinta**. Lorcana Lector es el nombre anterior y sigue presente en el identificador de Android. Se conserva el contenido de la política de privacidad.
+- **Nocturna**, elegida por el propietario a partir de la app Android, es la identidad de la web. La portada, la aplicación y la política abren en Nocturna en la primera visita. Claro es opcional. Se respeta la preferencia guardada incluso si precede al rediseño.
+- La web reutiliza el cielo, el libro y la gema de Android, además de los símbolos oficiales de tinta, rareza y coste. Se mantienen los créditos de Disney Lorcana TCG y el aviso visible de herramienta gratuita de fans sin afiliación a Disney ni a Ravensburger.
+- El español es directo y concreto. Se distinguen las cifras personales, los datos de prueba y los precios orientativos.
 
 ## Evidence on Hand
-- Imágenes reales de cartas desde la API de Lorcast (`frontend/src/catalog.ts`) y perfiles foil generados (`frontend/src/foilProfiles.generated.ts`).
-- 23 mazos iniciales reales (`frontend/src/starterDecks.generated.json`).
-- Funcionalidades reales listadas arriba. No hay testimonios, cifras de usuarios, valoraciones ni prensa: no se inventan.
-- Capturas de la app Android: solo si se toman de un dispositivo o emulador real.
+
+- Las imágenes de Lorcast, los perfiles foil y los 23 mazos iniciales proceden del catálogo y los archivos generados en `frontend/src/`.
+- La portada usa cartas de Lorcast y una grabación real del escáner Android en emulador. La demostración identifica las cartas y los precios de prueba.
+- Las capturas de la web deben proceder del sitio renderizado. Las vistas privadas de revisión emplean datos de ejemplo. No se presentan como una colección real del usuario ni como prueba de sincronización.
+- No hay testimonios, cifras de usuarios, valoraciones ni prensa que respalden afirmaciones promocionales.
 
 ## Product Principles
-1. Un gesto para registrar, cero dudas para consultar.
-2. La carta es la protagonista; la interfaz se aparta.
-3. Privacidad demostrable: lo que se procesa en el móvil se queda en el móvil.
-4. Coherencia entre vistas: mismos filtros, mismos componentes, mismo comportamiento.
-5. Honestidad: precios orientativos, herramienta no oficial, sin cifras inventadas.
+
+1. Registrar una carta con el menor número de pasos posible.
+2. Mantener a la vista la carta, su edición y los datos necesarios para decidir.
+3. Explicar qué se procesa en el móvil y qué se sincroniza.
+4. Mantener filtros y controles coherentes al cambiar de vista o tema.
+5. Identificar con claridad los ejemplos, los precios orientativos y el carácter no oficial de la herramienta.
 
 ## Accessibility & Inclusion
-Contraste WCAG AA en ambos temas, controles cómodos de pulsar en móvil, navegación por teclado y respeto de `prefers-reduced-motion`.
 
-Tema oscuro: utiliza las mismas superficies y componentes con tokens de `shared/tokens.css`; el selector guarda la elección localmente y la aplica antes del primer render mediante `theme.js`.
+El objetivo es contraste WCAG AA en ambos temas, controles cómodos en móvil, navegación por teclado, foco visible y respeto de `prefers-reduced-motion`. La búsqueda, el cambio de edición y el acceso a la colección deben funcionar sin depender del color ni de pasar el puntero.

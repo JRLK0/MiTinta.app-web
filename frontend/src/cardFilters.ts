@@ -128,11 +128,16 @@ function matchesPrice(price: number | null, selected: PriceFilter) {
 
 export function filterCards(cards: FilterableCard[], filters: CardFilterState) {
   const needle = normalizeFilterText(filters.query)
+  const terms = needle.split(' ')
+  const exactNumber = terms.find(term => /^#[0-9]+[a-z]?$/.test(term))?.slice(1)
   return cards.filter((card) => {
     const ink = (card.ink ?? '').toLocaleUpperCase('es')
     const kind = cardKind(card.cardType)
-    const haystack = normalizeFilterText(`${card.name} ${card.version} ${card.setName} ${card.setCode} ${card.collectorNumber} ${card.rulesText ?? ''}`)
-    return (!needle || haystack.includes(needle)) &&
+    const haystack = needle && normalizeFilterText(`${card.name} ${card.version} ${card.setName} ${card.setCode} ${card.collectorNumber} ${card.rulesText ?? ''}`)
+    const matchesQuery = !needle || (exactNumber
+      ? normalizeFilterText(card.collectorNumber) === exactNumber && terms.every(term => term === '#' + exactNumber || haystack.includes(term))
+      : haystack.includes(needle))
+    return matchesQuery &&
       (filters.setCode === 'ALL' || card.setCode === filters.setCode) &&
       (filters.inks.length === 0 || filters.inks.some((selected) => INK_OPTIONS.find((option) => option.value === selected)?.aliases.some((alias) => ink.includes(alias)))) &&
       (filters.rarities.length === 0 || filters.rarities.includes(rarityKey(card.rarity))) &&

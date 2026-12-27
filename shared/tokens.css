@@ -1,14 +1,16 @@
 :root {
   color-scheme: light;
-  --paper: #ffffff; --surface: #ffffff; --surface-raised: #f5f5f7; --surface-glass: #ffffff;
-  --ink: #1d1d1f; --muted: #626269; --line: #e4e4e9; --line-bright: #c6c6cf;
-  --on-accent: #ffffff; --accent: #7040a0; --accent-hover: #5d3288; --accent-soft: #f3edf8;
+  --gold: #845318; --gold-soft:#fff1d8; --shine:#845318; --sky-ink: #0c4078;
+  --font-story: "Crimson Pro", Georgia, serif; --gutter: clamp(16px,3.8vw,60px);
+  --paper: #ffffff; --surface: #ffffff; --surface-raised: #f4f4fa; --surface-glass: #ffffff;
+  --ink: #191e35; --muted: #555d72; --line: #dce0eb; --line-bright: #b0b9cf;
+  --on-accent: #ffffff; --accent: #663699; --accent-hover: #5d3288; --accent-soft: #f2edfc;
   --success: #206347; --success-soft: #edf6f1; --danger: #a32d3d; --danger-soft: #fbedef;
   /* Compatibility aliases for the existing components. */
   --carbon-0: var(--paper); --carbon-1: var(--surface-raised); --carbon-2: var(--surface); --carbon-3: #ededf0; --carbon-4: var(--line-bright);
   --ink-print: var(--accent); --ink-strong: var(--ink); --ink-mute: var(--muted);
   --rule: var(--line); --rule-strong: var(--line-bright); --stamp: var(--danger); --stamp-soft: var(--danger-soft);
-  --green: var(--accent); --green-deep: var(--accent-hover); --green-soft: var(--accent-soft); --coral: var(--danger); --gold: var(--accent); --gold-soft: var(--accent-soft);
+  --green: var(--accent); --green-deep: var(--accent-hover); --green-soft: var(--accent-soft); --coral: var(--danger);
   --shadow-soft: 0 12px 32px rgba(29,29,31,.1); --shadow-card: 0 8px 22px rgba(29,29,31,.09);
   --radius-sm: 10px; --radius-md: 14px; --radius-lg: 16px; --radius-pill: 999px;
   --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1);
@@ -21,13 +23,15 @@
 html { scrollbar-color: #bcbcc5 var(--surface-raised); scrollbar-width: thin; }
 input, textarea { caret-color: var(--accent); }
 
+
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #151518; --surface: #1e1e23; --surface-raised: #28282f; --surface-glass: #1e1e23;
-  --ink: #f5f5f7; --muted: #b7b7c1; --line: #393940; --line-bright: #62626f;
-  --accent: #c7a1f0; --accent-hover: #d5b5f4; --accent-soft: #35273f; --on-accent: #20122d;
-  --success: #8fd3ad; --success-soft: #20352a; --danger: #f4a0aa; --danger-soft: #3b242b;
-  --carbon-3: #303038;
-  --shadow-soft: 0 12px 32px rgba(0,0,0,.3); --shadow-card: 0 8px 22px rgba(0,0,0,.25);
+  --paper: #030e24; --surface: #0a1a34; --surface-raised:#102846; --surface-glass:#0a1c39;
+  --ink:#fff8ed; --muted:#b3c5df; --line:#2a4366; --line-bright:#526c91;
+  --accent:#87f3fa; --accent-hover:#bbfcff; --accent-soft:#0c394f; --on-accent:#032336;
+  --success:#80e7bd; --success-soft:#123c38; --danger:#ffadb4; --danger-soft:#452235;
+  --carbon-3:#163150; --gold:#ffd696; --gold-soft:#443323; --shine:#ffdfaa; --sky-ink:#91ccff;
+  --shadow-soft:0 12px 32px rgb(0 3 14 / 34%); --shadow-card:0 8px 22px rgb(0 3 14 / 28%);
+  scrollbar-color:#365778 var(--paper);
 }
-:root[data-theme="dark"] ::selection { color: var(--ink); background: #59416e; }
+:root[data-theme="dark"] ::selection { color:var(--ink); background:#375272; }

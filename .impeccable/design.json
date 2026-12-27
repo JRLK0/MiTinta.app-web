@@ -1,124 +1,250 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-04T09:35:45Z",
+  "generatedAt": "2026-12-27T11:11:49.335Z",
   "title": "Design System: MiTinta",
   "extensions": {
     "colorMeta": {
-      "paper": {
-        "role": "neutral",
-        "displayName": "Blanco de página",
-        "tonalRamp": [
-          "oklch(15% 0.0000 89.88)",
-          "oklch(26% 0.0000 89.88)",
-          "oklch(38% 0.0000 89.88)",
-          "oklch(49% 0.0000 89.88)",
-          "oklch(61% 0.0000 89.88)",
-          "oklch(72% 0.0000 89.88)",
-          "oklch(84% 0.0000 89.88)",
-          "oklch(95% 0.0000 89.88)"
-        ]
-      },
-      "surface": {
-        "role": "neutral",
-        "displayName": "Blanco de control",
-        "tonalRamp": [
-          "oklch(15% 0.0000 89.88)",
-          "oklch(26% 0.0000 89.88)",
-          "oklch(38% 0.0000 89.88)",
-          "oklch(49% 0.0000 89.88)",
-          "oklch(61% 0.0000 89.88)",
-          "oklch(72% 0.0000 89.88)",
-          "oklch(84% 0.0000 89.88)",
-          "oklch(95% 0.0000 89.88)"
-        ]
-      },
-      "surface-raised": {
-        "role": "neutral",
-        "displayName": "Gris suave",
-        "tonalRamp": [
-          "oklch(15% 0.0027 286.35)",
-          "oklch(26% 0.0027 286.35)",
-          "oklch(38% 0.0027 286.35)",
-          "oklch(49% 0.0027 286.35)",
-          "oklch(61% 0.0027 286.35)",
-          "oklch(72% 0.0027 286.35)",
-          "oklch(84% 0.0027 286.35)",
-          "oklch(95% 0.0027 286.35)"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Texto oscuro",
-        "tonalRamp": [
-          "oklch(15% 0.0038 286.10)",
-          "oklch(26% 0.0038 286.10)",
-          "oklch(38% 0.0038 286.10)",
-          "oklch(49% 0.0038 286.10)",
-          "oklch(61% 0.0038 286.10)",
-          "oklch(72% 0.0038 286.10)",
-          "oklch(84% 0.0038 286.10)",
-          "oklch(95% 0.0038 286.10)"
-        ]
-      },
-      "muted": {
-        "role": "neutral",
-        "displayName": "Texto secundario",
-        "tonalRamp": [
-          "oklch(15% 0.0110 285.99)",
-          "oklch(26% 0.0110 285.99)",
-          "oklch(38% 0.0110 285.99)",
-          "oklch(49% 0.0110 285.99)",
-          "oklch(61% 0.0110 285.99)",
-          "oklch(72% 0.0110 285.99)",
-          "oklch(84% 0.0110 285.99)",
-          "oklch(95% 0.0110 285.99)"
-        ]
-      },
-      "line": {
-        "role": "neutral",
-        "displayName": "Línea tenue",
-        "tonalRamp": [
-          "oklch(15% 0.0067 286.27)",
-          "oklch(26% 0.0067 286.27)",
-          "oklch(38% 0.0067 286.27)",
-          "oklch(49% 0.0067 286.27)",
-          "oklch(61% 0.0067 286.27)",
-          "oklch(72% 0.0067 286.27)",
-          "oklch(84% 0.0067 286.27)",
-          "oklch(95% 0.0067 286.27)"
-        ]
-      },
-      "line-bright": {
-        "role": "neutral",
-        "displayName": "Línea reforzada",
-        "tonalRamp": [
-          "oklch(15% 0.0124 286.13)",
-          "oklch(26% 0.0124 286.13)",
-          "oklch(38% 0.0124 286.13)",
-          "oklch(49% 0.0124 286.13)",
-          "oklch(61% 0.0124 286.13)",
-          "oklch(72% 0.0124 286.13)",
-          "oklch(84% 0.0124 286.13)",
-          "oklch(95% 0.0124 286.13)"
-        ]
-      },
       "accent": {
         "role": "primary",
-        "displayName": "Amatista",
+        "displayName": "Cian",
         "tonalRamp": [
-          "oklch(15% 0.1519 304.28)",
-          "oklch(26% 0.1519 304.28)",
-          "oklch(38% 0.1519 304.28)",
-          "oklch(49% 0.1519 304.28)",
-          "oklch(61% 0.1519 304.28)",
-          "oklch(72% 0.1519 304.28)",
-          "oklch(84% 0.1519 304.28)",
-          "oklch(95% 0.1519 304.28)"
+          "oklch(15% 0.1003 201.01)",
+          "oklch(26% 0.1003 201.01)",
+          "oklch(38% 0.1003 201.01)",
+          "oklch(49% 0.1003 201.01)",
+          "oklch(61% 0.1003 201.01)",
+          "oklch(72% 0.1003 201.01)",
+          "oklch(84% 0.1003 201.01)",
+          "oklch(95% 0.1003 201.01)"
         ]
       },
       "accent-hover": {
         "role": "primary",
-        "displayName": "Amatista profundo",
+        "displayName": "Cian claro",
+        "tonalRamp": [
+          "oklch(15% 0.0648 199.69)",
+          "oklch(26% 0.0648 199.69)",
+          "oklch(38% 0.0648 199.69)",
+          "oklch(49% 0.0648 199.69)",
+          "oklch(61% 0.0648 199.69)",
+          "oklch(72% 0.0648 199.69)",
+          "oklch(84% 0.0648 199.69)",
+          "oklch(95% 0.0648 199.69)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Azul petróleo",
+        "tonalRamp": [
+          "oklch(15% 0.0609 234.85)",
+          "oklch(26% 0.0609 234.85)",
+          "oklch(38% 0.0609 234.85)",
+          "oklch(49% 0.0609 234.85)",
+          "oklch(61% 0.0609 234.85)",
+          "oklch(72% 0.0609 234.85)",
+          "oklch(84% 0.0609 234.85)",
+          "oklch(95% 0.0609 234.85)"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "Azul sobre cian",
+        "tonalRamp": [
+          "oklch(15% 0.0515 239.47)",
+          "oklch(26% 0.0515 239.47)",
+          "oklch(38% 0.0515 239.47)",
+          "oklch(49% 0.0515 239.47)",
+          "oklch(61% 0.0515 239.47)",
+          "oklch(72% 0.0515 239.47)",
+          "oklch(84% 0.0515 239.47)",
+          "oklch(95% 0.0515 239.47)"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Oro claro",
+        "tonalRamp": [
+          "oklch(15% 0.0930 78.26)",
+          "oklch(26% 0.0930 78.26)",
+          "oklch(38% 0.0930 78.26)",
+          "oklch(49% 0.0930 78.26)",
+          "oklch(61% 0.0930 78.26)",
+          "oklch(72% 0.0930 78.26)",
+          "oklch(84% 0.0930 78.26)",
+          "oklch(95% 0.0930 78.26)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Azul noche",
+        "tonalRamp": [
+          "oklch(15% 0.0496 259.78)",
+          "oklch(26% 0.0496 259.78)",
+          "oklch(38% 0.0496 259.78)",
+          "oklch(49% 0.0496 259.78)",
+          "oklch(61% 0.0496 259.78)",
+          "oklch(72% 0.0496 259.78)",
+          "oklch(84% 0.0496 259.78)",
+          "oklch(95% 0.0496 259.78)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Azul de panel",
+        "tonalRamp": [
+          "oklch(15% 0.0555 259.65)",
+          "oklch(26% 0.0555 259.65)",
+          "oklch(38% 0.0555 259.65)",
+          "oklch(49% 0.0555 259.65)",
+          "oklch(61% 0.0555 259.65)",
+          "oklch(72% 0.0555 259.65)",
+          "oklch(84% 0.0555 259.65)",
+          "oklch(95% 0.0555 259.65)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Azul elevado",
+        "tonalRamp": [
+          "oklch(15% 0.0634 255.22)",
+          "oklch(26% 0.0634 255.22)",
+          "oklch(38% 0.0634 255.22)",
+          "oklch(49% 0.0634 255.22)",
+          "oklch(61% 0.0634 255.22)",
+          "oklch(72% 0.0634 255.22)",
+          "oklch(84% 0.0634 255.22)",
+          "oklch(95% 0.0634 255.22)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Marfil",
+        "tonalRamp": [
+          "oklch(15% 0.0163 79.35)",
+          "oklch(26% 0.0163 79.35)",
+          "oklch(38% 0.0163 79.35)",
+          "oklch(49% 0.0163 79.35)",
+          "oklch(61% 0.0163 79.35)",
+          "oklch(72% 0.0163 79.35)",
+          "oklch(84% 0.0163 79.35)",
+          "oklch(95% 0.0163 79.35)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Azul grisáceo claro",
+        "tonalRamp": [
+          "oklch(15% 0.0417 257.51)",
+          "oklch(26% 0.0417 257.51)",
+          "oklch(38% 0.0417 257.51)",
+          "oklch(49% 0.0417 257.51)",
+          "oklch(61% 0.0417 257.51)",
+          "oklch(72% 0.0417 257.51)",
+          "oklch(84% 0.0417 257.51)",
+          "oklch(95% 0.0417 257.51)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Línea azul",
+        "tonalRamp": [
+          "oklch(15% 0.0678 256.96)",
+          "oklch(26% 0.0678 256.96)",
+          "oklch(38% 0.0678 256.96)",
+          "oklch(49% 0.0678 256.96)",
+          "oklch(61% 0.0678 256.96)",
+          "oklch(72% 0.0678 256.96)",
+          "oklch(84% 0.0678 256.96)",
+          "oklch(95% 0.0678 256.96)"
+        ]
+      },
+      "line-bright": {
+        "role": "neutral",
+        "displayName": "Borde azul claro",
+        "tonalRamp": [
+          "oklch(15% 0.0664 257.21)",
+          "oklch(26% 0.0664 257.21)",
+          "oklch(38% 0.0664 257.21)",
+          "oklch(49% 0.0664 257.21)",
+          "oklch(61% 0.0664 257.21)",
+          "oklch(72% 0.0664 257.21)",
+          "oklch(84% 0.0664 257.21)",
+          "oklch(95% 0.0664 257.21)"
+        ]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Verde menta",
+        "tonalRamp": [
+          "oklch(15% 0.1144 165.42)",
+          "oklch(26% 0.1144 165.42)",
+          "oklch(38% 0.1144 165.42)",
+          "oklch(49% 0.1144 165.42)",
+          "oklch(61% 0.1144 165.42)",
+          "oklch(72% 0.1144 165.42)",
+          "oklch(84% 0.1144 165.42)",
+          "oklch(95% 0.1144 165.42)"
+        ]
+      },
+      "success-soft": {
+        "role": "secondary",
+        "displayName": "Fondo verde oscuro",
+        "tonalRamp": [
+          "oklch(15% 0.0466 186.42)",
+          "oklch(26% 0.0466 186.42)",
+          "oklch(38% 0.0466 186.42)",
+          "oklch(49% 0.0466 186.42)",
+          "oklch(61% 0.0466 186.42)",
+          "oklch(72% 0.0466 186.42)",
+          "oklch(84% 0.0466 186.42)",
+          "oklch(95% 0.0466 186.42)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Rosa claro",
+        "tonalRamp": [
+          "oklch(15% 0.0967 13.77)",
+          "oklch(26% 0.0967 13.77)",
+          "oklch(38% 0.0967 13.77)",
+          "oklch(49% 0.0967 13.77)",
+          "oklch(61% 0.0967 13.77)",
+          "oklch(72% 0.0967 13.77)",
+          "oklch(84% 0.0967 13.77)",
+          "oklch(95% 0.0967 13.77)"
+        ]
+      },
+      "danger-soft": {
+        "role": "secondary",
+        "displayName": "Fondo granate",
+        "tonalRamp": [
+          "oklch(15% 0.0600 347.47)",
+          "oklch(26% 0.0600 347.47)",
+          "oklch(38% 0.0600 347.47)",
+          "oklch(49% 0.0600 347.47)",
+          "oklch(61% 0.0600 347.47)",
+          "oklch(72% 0.0600 347.47)",
+          "oklch(84% 0.0600 347.47)",
+          "oklch(95% 0.0600 347.47)"
+        ]
+      },
+      "light-accent": {
+        "role": "primary",
+        "displayName": "Amatista · Claro",
+        "tonalRamp": [
+          "oklch(15% 0.1560 302.83)",
+          "oklch(26% 0.1560 302.83)",
+          "oklch(38% 0.1560 302.83)",
+          "oklch(49% 0.1560 302.83)",
+          "oklch(61% 0.1560 302.83)",
+          "oklch(72% 0.1560 302.83)",
+          "oklch(84% 0.1560 302.83)",
+          "oklch(95% 0.1560 302.83)"
+        ]
+      },
+      "light-accent-hover": {
+        "role": "primary",
+        "displayName": "Amatista intenso · Claro",
         "tonalRamp": [
           "oklch(15% 0.1395 303.97)",
           "oklch(26% 0.1395 303.97)",
@@ -130,23 +256,149 @@
           "oklch(95% 0.1395 303.97)"
         ]
       },
-      "accent-soft": {
+      "light-accent-soft": {
         "role": "primary",
-        "displayName": "Amatista suave",
+        "displayName": "Lavanda · Claro",
         "tonalRamp": [
-          "oklch(15% 0.0159 310.10)",
-          "oklch(26% 0.0159 310.10)",
-          "oklch(38% 0.0159 310.10)",
-          "oklch(49% 0.0159 310.10)",
-          "oklch(61% 0.0159 310.10)",
-          "oklch(72% 0.0159 310.10)",
-          "oklch(84% 0.0159 310.10)",
-          "oklch(95% 0.0159 310.10)"
+          "oklch(15% 0.0206 301.15)",
+          "oklch(26% 0.0206 301.15)",
+          "oklch(38% 0.0206 301.15)",
+          "oklch(49% 0.0206 301.15)",
+          "oklch(61% 0.0206 301.15)",
+          "oklch(72% 0.0206 301.15)",
+          "oklch(84% 0.0206 301.15)",
+          "oklch(95% 0.0206 301.15)"
         ]
       },
-      "success": {
+      "light-on-accent": {
         "role": "neutral",
-        "displayName": "Confirmación",
+        "displayName": "Blanco sobre amatista · Claro",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0)",
+          "oklch(26% 0.0000 0)",
+          "oklch(38% 0.0000 0)",
+          "oklch(49% 0.0000 0)",
+          "oklch(61% 0.0000 0)",
+          "oklch(72% 0.0000 0)",
+          "oklch(84% 0.0000 0)",
+          "oklch(95% 0.0000 0)"
+        ]
+      },
+      "light-gold": {
+        "role": "secondary",
+        "displayName": "Ocre · Claro",
+        "tonalRamp": [
+          "oklch(15% 0.0966 66.05)",
+          "oklch(26% 0.0966 66.05)",
+          "oklch(38% 0.0966 66.05)",
+          "oklch(49% 0.0966 66.05)",
+          "oklch(61% 0.0966 66.05)",
+          "oklch(72% 0.0966 66.05)",
+          "oklch(84% 0.0966 66.05)",
+          "oklch(95% 0.0966 66.05)"
+        ]
+      },
+      "light-paper": {
+        "role": "neutral",
+        "displayName": "Blanco de página · Claro",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0)",
+          "oklch(26% 0.0000 0)",
+          "oklch(38% 0.0000 0)",
+          "oklch(49% 0.0000 0)",
+          "oklch(61% 0.0000 0)",
+          "oklch(72% 0.0000 0)",
+          "oklch(84% 0.0000 0)",
+          "oklch(95% 0.0000 0)"
+        ]
+      },
+      "light-surface": {
+        "role": "neutral",
+        "displayName": "Blanco de panel · Claro",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0)",
+          "oklch(26% 0.0000 0)",
+          "oklch(38% 0.0000 0)",
+          "oklch(49% 0.0000 0)",
+          "oklch(61% 0.0000 0)",
+          "oklch(72% 0.0000 0)",
+          "oklch(84% 0.0000 0)",
+          "oklch(95% 0.0000 0)"
+        ]
+      },
+      "light-surface-raised": {
+        "role": "neutral",
+        "displayName": "Gris lavanda · Claro",
+        "tonalRamp": [
+          "oklch(15% 0.0080 286.25)",
+          "oklch(26% 0.0080 286.25)",
+          "oklch(38% 0.0080 286.25)",
+          "oklch(49% 0.0080 286.25)",
+          "oklch(61% 0.0080 286.25)",
+          "oklch(72% 0.0080 286.25)",
+          "oklch(84% 0.0080 286.25)",
+          "oklch(95% 0.0080 286.25)"
+        ]
+      },
+      "light-ink": {
+        "role": "neutral",
+        "displayName": "Azul de lectura · Claro",
+        "tonalRamp": [
+          "oklch(15% 0.0446 273.34)",
+          "oklch(26% 0.0446 273.34)",
+          "oklch(38% 0.0446 273.34)",
+          "oklch(49% 0.0446 273.34)",
+          "oklch(61% 0.0446 273.34)",
+          "oklch(72% 0.0446 273.34)",
+          "oklch(84% 0.0446 273.34)",
+          "oklch(95% 0.0446 273.34)"
+        ]
+      },
+      "light-muted": {
+        "role": "neutral",
+        "displayName": "Gris pizarra · Claro",
+        "tonalRamp": [
+          "oklch(15% 0.0354 268.68)",
+          "oklch(26% 0.0354 268.68)",
+          "oklch(38% 0.0354 268.68)",
+          "oklch(49% 0.0354 268.68)",
+          "oklch(61% 0.0354 268.68)",
+          "oklch(72% 0.0354 268.68)",
+          "oklch(84% 0.0354 268.68)",
+          "oklch(95% 0.0354 268.68)"
+        ]
+      },
+      "light-line": {
+        "role": "neutral",
+        "displayName": "Línea gris · Claro",
+        "tonalRamp": [
+          "oklch(15% 0.0156 269.97)",
+          "oklch(26% 0.0156 269.97)",
+          "oklch(38% 0.0156 269.97)",
+          "oklch(49% 0.0156 269.97)",
+          "oklch(61% 0.0156 269.97)",
+          "oklch(72% 0.0156 269.97)",
+          "oklch(84% 0.0156 269.97)",
+          "oklch(95% 0.0156 269.97)"
+        ]
+      },
+      "light-line-bright": {
+        "role": "neutral",
+        "displayName": "Borde gris azulado · Claro",
+        "tonalRamp": [
+          "oklch(15% 0.0328 267.90)",
+          "oklch(26% 0.0328 267.90)",
+          "oklch(38% 0.0328 267.90)",
+          "oklch(49% 0.0328 267.90)",
+          "oklch(61% 0.0328 267.90)",
+          "oklch(72% 0.0328 267.90)",
+          "oklch(84% 0.0328 267.90)",
+          "oklch(95% 0.0328 267.90)"
+        ]
+      },
+      "light-success": {
+        "role": "secondary",
+        "displayName": "Verde oscuro · Claro",
         "tonalRamp": [
           "oklch(15% 0.0819 162.14)",
           "oklch(26% 0.0819 162.14)",
@@ -158,9 +410,9 @@
           "oklch(95% 0.0819 162.14)"
         ]
       },
-      "success-soft": {
-        "role": "neutral",
-        "displayName": "Confirmación suave",
+      "light-success-soft": {
+        "role": "secondary",
+        "displayName": "Fondo verde claro · Claro",
         "tonalRamp": [
           "oklch(15% 0.0116 162.05)",
           "oklch(26% 0.0116 162.05)",
@@ -172,9 +424,9 @@
           "oklch(95% 0.0116 162.05)"
         ]
       },
-      "danger": {
-        "role": "neutral",
-        "displayName": "Error y faltantes",
+      "light-danger": {
+        "role": "secondary",
+        "displayName": "Rojo oscuro · Claro",
         "tonalRamp": [
           "oklch(15% 0.1533 17.58)",
           "oklch(26% 0.1533 17.58)",
@@ -186,9 +438,9 @@
           "oklch(95% 0.1533 17.58)"
         ]
       },
-      "danger-soft": {
-        "role": "neutral",
-        "displayName": "Error suave",
+      "light-danger-soft": {
+        "role": "secondary",
+        "displayName": "Fondo rosa · Claro",
         "tonalRamp": [
           "oklch(15% 0.0154 7.49)",
           "oklch(26% 0.0154 7.49)",
@@ -204,185 +456,266 @@
     "typographyMeta": {
       "display": {
         "displayName": "Titular de portada",
-        "purpose": "Hero de escritorio; tamaño móvil definido en Layout/implementación."
+        "purpose": "Presentar la colección en dos líneas."
       },
       "headline": {
-        "displayName": "Encabezado de sección",
-        "purpose": "Secciones de portada."
+        "displayName": "Título de vista",
+        "purpose": "Identificar el catálogo, los álbumes, la colección y los mazos."
+      },
+      "album": {
+        "displayName": "Nombre de la edición",
+        "purpose": "Facilitar la lectura sobre la ilustración de portada."
       },
       "title": {
-        "displayName": "Título compacto",
-        "purpose": "Carta de la app."
+        "displayName": "Nombre de la carta",
+        "purpose": "Distinguir la carta de su versión y sus metadatos."
       },
       "body": {
-        "displayName": "Lectura",
-        "purpose": "Funciones de portada y política."
+        "displayName": "Texto de lectura",
+        "purpose": "Párrafos de la política de privacidad."
       },
       "label": {
-        "displayName": "Etiqueta",
-        "purpose": "Contexto y controles."
+        "displayName": "Edición y número",
+        "purpose": "Identificar la impresión en la cuadrícula."
+      },
+      "price": {
+        "displayName": "Precio",
+        "purpose": "Comparar precios orientativos con cifras tabulares."
+      },
+      "total": {
+        "displayName": "Totales",
+        "purpose": "Resumir cantidades y valor de la colección con cifras tabulares."
       }
     },
     "shadows": [
       {
         "name": "shadow-soft",
-        "value": "0 12px 32px rgba(29,29,31,.1)",
-        "purpose": "Menús, drawer y diálogos."
+        "value": "0 12px 32px rgb(0 3 14 / 34%)",
+        "purpose": "Paneles, menús y visor en Nocturna."
       },
       {
         "name": "shadow-card",
+        "value": "0 8px 22px rgb(0 3 14 / 28%)",
+        "purpose": "Imágenes de cartas en Nocturna."
+      },
+      {
+        "name": "light-shadow-soft",
+        "value": "0 12px 32px rgba(29,29,31,.1)",
+        "purpose": "Paneles, menús y visor en Claro."
+      },
+      {
+        "name": "light-shadow-card",
         "value": "0 8px 22px rgba(29,29,31,.09)",
-        "purpose": "Imagen de carta en demostración y acceso."
+        "purpose": "Imágenes de cartas en Claro."
+      },
+      {
+        "name": "quick-find",
+        "value": "0 24px 70px #0006",
+        "purpose": "Búsqueda rápida sobre el fondo oscurecido."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(.23,1,.32,1)",
-        "purpose": "Hover, pulsación y popovers."
+        "purpose": "Entrada de menús, cambio de carta y respuesta de botones."
       },
       {
-        "name": "ease-in-out",
-        "value": "cubic-bezier(.77,0,.175,1)",
-        "purpose": "Curva compartida disponible."
+        "name": "surface-in",
+        "value": ".18s cubic-bezier(.23,1,.32,1)",
+        "purpose": "Entrada de búsqueda rápida y menús."
       },
       {
-        "name": "ease-drawer",
-        "value": "cubic-bezier(.32,.72,0,1)",
-        "purpose": "Entrada de hoja/drawer."
+        "name": "page-in",
+        "value": ".21s cubic-bezier(.23,1,.32,1)",
+        "purpose": "Cambio de vista de la aplicación."
       },
       {
-        "name": "control-duration",
-        "value": "160ms",
-        "purpose": "Transiciones de controles."
+        "name": "card-hover",
+        "value": ".19s cubic-bezier(.23,1,.32,1)",
+        "purpose": "Desplazamiento y sombra de la carta con puntero preciso."
       },
       {
-        "name": "popover-duration",
-        "value": "180ms",
-        "purpose": "Entrada de popover."
+        "name": "ink-tide",
+        "value": "18s ease-in-out infinite alternate",
+        "purpose": "Movimiento ambiental del cielo."
+      },
+      {
+        "name": "story-breath",
+        "value": "6s ease-in-out infinite alternate",
+        "purpose": "Movimiento del libro."
+      },
+      {
+        "name": "jewel",
+        "value": "4.8s ease-in-out infinite alternate",
+        "purpose": "Variación de tamaño y opacidad de la gema."
+      },
+      {
+        "name": "prefers-reduced-motion",
+        "value": "none",
+        "purpose": "Desactivar animaciones y transiciones cuando se solicita menos movimiento."
       }
     ],
     "breakpoints": [
       {
-        "name": "landing-compact",
-        "value": "800px"
+        "name": "Tres álbumes en portada",
+        "value": "1100px"
       },
       {
-        "name": "landing-mobile",
-        "value": "560px"
+        "name": "Navegación de escritorio compacta",
+        "value": "1079px"
       },
       {
-        "name": "app-mobile",
-        "value": "720px"
+        "name": "Pestañas de texto",
+        "value": "935px"
       },
       {
-        "name": "app-narrow",
-        "value": "390px"
+        "name": "Menú de portada y dos álbumes",
+        "value": "860px"
       },
       {
-        "name": "auth-single-column",
+        "name": "Cabecera compacta de edición de mazos",
         "value": "850px"
       },
       {
-        "name": "deck-single-column",
-        "value": "1180px"
+        "name": "Navegación inferior de la aplicación",
+        "value": "720px"
       },
       {
-        "name": "deck-command-scroll",
-        "value": "760px"
+        "name": "Portada en una columna",
+        "value": "680px"
+      },
+      {
+        "name": "Portadas de álbum compactas",
+        "value": "600px"
+      },
+      {
+        "name": "Catálogo de tres columnas",
+        "value": "465px"
+      },
+      {
+        "name": "Margen de aplicación de 12 px",
+        "value": "389px"
+      },
+      {
+        "name": "Cabecera estrecha de portada",
+        "value": "380px"
+      },
+      {
+        "name": "Catálogo de dos columnas",
+        "value": "350px"
       }
     ]
   },
   "components": [
     {
-      "name": "Acción de portada",
+      "name": "Mi colección",
       "kind": "button",
       "refersTo": "button-landing",
-      "description": "Entrada principal a la colección.",
-      "html": "<a class=\"ds-landing\" href=\"#collection\">Abrir mi colección</a>",
-      "css": ".ds-landing { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 23px; border-radius:var(--radius-pill,999px); background:var(--accent,#7040a0); color:#fff; font-size:15px; font-weight:600; text-decoration:none; font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); transition:background 160ms,transform 160ms var(--ease-out,cubic-bezier(.23,1,.32,1)); } .ds-landing:hover { background:var(--accent-hover,#5d3288); } .ds-landing:active { transform:scale(.98); } .ds-landing:focus-visible { outline: 2px solid var(--accent, #7040a0); outline-offset: 3px; }"
+      "description": "Acceso desde la cabecera de la portada.",
+      "html": "<a class=\"ds-entry\" href=\"/collection/?view=collection\">Mi colección <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a>",
+      "css": ".ds-entry{display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:0 20px;min-height:46px;border-radius:28px;background:var(--accent,#87f3fa);color:var(--on-accent,#032336);font:650 15px var(--font-ui,-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);text-decoration:none;transition:transform .18s var(--ease-out,cubic-bezier(.23,1,.32,1)),background .18s}.ds-entry svg{width:18px;height:18px;transition:transform .2s var(--ease-out,cubic-bezier(.23,1,.32,1))}@media(hover:hover) and (pointer:fine){.ds-entry:hover{background:var(--accent-hover,#bbfcff)}.ds-entry:hover svg{transform:translateX(3px)}}.ds-entry:focus-visible{outline:2px solid var(--accent,#87f3fa);outline-offset:4px}.ds-entry:active:not(:disabled){transform:scale(.97)}@media(prefers-reduced-motion:reduce){.ds-entry,.ds-entry svg{transition:none;animation:none}}"
     },
     {
-      "name": "Acción principal de app",
+      "name": "Entrar en la cuenta",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Confirmación principal; no introduce una función nueva.",
-      "html": "<button class=\"ds-primary\">Continuar</button>",
-      "css": ".ds-primary { min-height:50px; padding:0 18px; border:0; border-radius:var(--radius-sm,10px); background:var(--accent,#7040a0); color:#fff; font-weight:600; font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); } .ds-primary:hover:not(:disabled) { background:var(--accent-hover,#5d3288); } .ds-primary:active { transform:scale(.97); } .ds-primary:disabled { opacity:.5; cursor:not-allowed; } .ds-primary:focus-visible { outline: 2px solid var(--accent, #7040a0); outline-offset: 3px; }"
+      "description": "Acción principal del formulario de acceso.",
+      "html": "<button class=\"ds-primary\" type=\"button\">Entrar y continuar</button>",
+      "css": ".ds-primary{width:100%;min-height:44px;background:var(--accent,#87f3fa);color:var(--on-accent,#032336);font:600 16px var(--font-ui,-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);border-radius:23px;border:0;cursor:pointer}.ds-primary:disabled{cursor:not-allowed}@media(hover:hover) and (pointer:fine){.ds-primary:enabled:hover{background:var(--accent-hover,#bbfcff)}}.ds-primary:focus-visible{outline:2px solid var(--accent,#87f3fa);outline-offset:3px}.ds-primary:active:not(:disabled){transform:scale(.97)}"
     },
     {
-      "name": "Acciones secundarias",
+      "name": "Filtros",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Disparador del menú Acciones.",
-      "html": "<button class=\"ds-secondary\">Acciones <svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>",
-      "css": ".ds-secondary { display:flex; align-items:center; gap:9px; min-height:40px; padding:0 14px; border:1px solid var(--line,#e4e4e9); border-radius:var(--radius-sm,10px); background:var(--surface,#fff); color:var(--ink,#1d1d1f); font-size:13px; font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); } .ds-secondary:active { transform:scale(.97); } .ds-secondary:focus-visible { outline: 2px solid var(--accent, #7040a0); outline-offset: 3px; }"
+      "description": "Abre el panel de filtros de la vista actual.",
+      "html": "<button type=\"button\" class=\"ds-filter\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 5H3\"></path><path d=\"M12 19H3\"></path><path d=\"M14 3v4\"></path><path d=\"M16 17v4\"></path><path d=\"M21 12h-9\"></path><path d=\"M21 19h-5\"></path><path d=\"M21 5h-7\"></path><path d=\"M8 10v4\"></path><path d=\"M8 12H3\"></path></svg>Filtros</button>",
+      "css": ".ds-filter{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 15px;min-height:46px;border:1px solid var(--line-bright,#526c91);border-radius:23px;background:var(--surface,#0a1a34);color:var(--ink,#fff8ed);font:550 14px var(--font-ui,-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);cursor:pointer}.ds-filter svg{width:19px;color:var(--gold,#ffd696)}.ds-filter.ds-active{background:var(--accent-soft,#0c394f);color:var(--accent,#87f3fa);border-color:var(--accent,#87f3fa)}.ds-filter:focus-visible{outline:2px solid var(--accent,#87f3fa);outline-offset:3px}.ds-filter:active:not(:disabled){transform:scale(.97)}"
     },
     {
-      "name": "Búsqueda",
+      "name": "Buscar cartas",
       "kind": "input",
       "refersTo": "input-search",
-      "description": "Control permanente sobre la cuadrícula.",
-      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input aria-label=\"Buscar cartas\" placeholder=\"Buscar cartas\"/></label>",
-      "css": ".ds-search { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 12px; border:1px solid var(--line,#e4e4e9); border-radius:var(--radius-sm,10px); background:var(--surface,#fff); color:var(--accent,#7040a0); transition:border-color 160ms var(--ease-out,cubic-bezier(.23,1,.32,1)); } .ds-search:focus-within { border-color:var(--accent,#7040a0); } .ds-search input { width:100%; border:0; background:transparent; outline:0; color:var(--ink,#1d1d1f); font-size:14px; font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); } .ds-search input::placeholder { color:var(--muted,#626269); } .ds-search input:focus-visible { outline: 2px solid var(--accent, #7040a0); outline-offset: 3px; }"
+      "description": "Búsqueda en catálogo, colección y selector de cartas del mazo.",
+      "html": "<label class=\"ds-search\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg><input type=\"search\" aria-label=\"Buscar cartas\" placeholder=\"Buscar cartas\" maxlength=\"140\" /></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:10px;min-height:46px;min-width:0;padding:0 10px 0 17px;border-radius:28px;background:var(--surface,#0a1a34);border:1px solid var(--line-bright,#526c91);color:var(--ink,#fff8ed)}.ds-search svg{color:var(--gold,#ffd696);width:19px;flex:none}.ds-search input{flex:1;min-width:0;font:400 15px var(--font-ui,-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);color:var(--ink,#fff8ed);background:none;caret-color:var(--accent,#87f3fa);border:none;outline:none;padding:0}.ds-search input::placeholder{color:var(--muted,#b3c5df);opacity:1}.ds-search:focus-within{outline:2px solid var(--accent,#87f3fa);outline-offset:2px;border-color:transparent}@media(max-width:720px){.ds-search input{font-size:16px}.ds-search{padding-left:13px;gap:7px}}"
     },
     {
-      "name": "Filtro activo",
+      "name": "Filtro aplicado",
       "kind": "chip",
       "refersTo": "chip-active",
-      "description": "Selección removible con etiqueta visible.",
-      "html": "<button class=\"ds-chip\">Personaje <svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m18 6-12 12M6 6l12 12\"/></svg></button>",
-      "css": ".ds-chip { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 10px; border:0; border-radius:7px; background:var(--accent-soft,#f3edf8); color:var(--accent,#7040a0); font-size:12px; font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); } .ds-chip:active { transform:scale(.97); } .ds-chip:focus-visible { outline: 2px solid var(--accent, #7040a0); outline-offset: 3px; }"
+      "description": "Cada filtro activo ofrece su propia acción de quitar.",
+      "html": "<button class=\"ds-chip\" type=\"button\" aria-label=\"Quitar filtro: Coste 3\">Coste 3<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px;font:400 13px var(--font-ui,-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);border-radius:7px;border:0;background:var(--accent-soft,#0c394f);color:var(--accent,#87f3fa);cursor:pointer;overflow-wrap:anywhere}.ds-chip svg{flex:none;width:13px;height:13px}.ds-chip:focus-visible{outline:2px solid var(--accent,#87f3fa);outline-offset:3px}.ds-chip:active:not(:disabled){transform:scale(.97)}"
     },
     {
-      "name": "Navegación",
+      "name": "Navegación principal",
       "kind": "nav",
       "refersTo": "navigation-active",
-      "description": "Pestañas de escritorio; selección amatista.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Vistas\"><button class=\"ds-tab ds-active\" aria-current=\"page\">Colección</button><button class=\"ds-tab\">Catálogo</button><button class=\"ds-tab\">Mazos</button></nav>",
-      "css": ".ds-nav { display:flex; gap:4px; } .ds-tab { min-height:48px; padding:0 13px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--muted,#626269); font-size:14px; font-weight:700; font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); } .ds-tab:hover { color:var(--ink,#1d1d1f); background:var(--accent-soft,#f3edf8); } .ds-tab.ds-active { color:var(--accent,#7040a0); border-bottom-color:var(--accent,#7040a0); } .ds-tab:active { transform:scale(.97); } .ds-tab:focus-visible { outline: 2px solid var(--accent, #7040a0); outline-offset: 3px; }"
+      "description": "Pestañas de escritorio. El enlace activo identifica la página actual.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Navegación principal\"><a href=\"/collection/?view=catalog\" aria-current=\"page\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 2h10\"></path><path d=\"M5 6h14\"></path><rect width=\"18\" height=\"12\" x=\"3\" y=\"10\" rx=\"2\"></rect></svg>Catálogo</a><a href=\"/collection/?view=albums\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7v14\"></path><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"></path></svg>Álbumes</a><a href=\"/collection/?view=collection\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"></path><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"></path><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"></path></svg>Mi colección</a><a href=\"/collection/?view=decks\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"></polyline><line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"></line><line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"></line><line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"></line><polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"></polyline><line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"></line><line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"></line><line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"></line></svg>Mis mazos</a></nav>",
+      "css": ".ds-tabs{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;background:var(--paper,#030e24)}.ds-tabs a{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 clamp(10px,1.3vw,19px);border-radius:10px;font:550 14px var(--font-ui,-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);white-space:nowrap;color:var(--muted,#b3c5df);text-decoration:none;transition:color .18s,background-color .18s}.ds-tabs svg{width:17px}.ds-tabs a:not([aria-current]) svg{color:var(--gold,#ffd696)}.ds-tabs a[aria-current],.ds-tabs a:hover{background:var(--accent-soft,#0c394f);color:var(--accent,#87f3fa)}.ds-tabs a[aria-current]::after{content:'';position:absolute;inset:auto 24% 0;height:2px;background:var(--accent,#87f3fa);mask-image:linear-gradient(90deg,transparent,#000,transparent)}.ds-tabs a:focus-visible{outline:2px solid var(--accent,#87f3fa);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-tabs a{transition:none;animation:none}}"
     },
     {
-      "name": "Contenedor de ejemplo",
+      "name": "Portada de álbum",
       "kind": "card",
-      "refersTo": "panel",
-      "description": "Marco neutro de una demostración; no sustituye las cartas reales por arte nuevo.",
-      "html": "<section class=\"ds-panel\"><strong>Mi colección</strong><p>Ejemplo de colección</p></section>",
-      "css": ".ds-panel { padding:25px 28px 28px; border-radius:var(--radius-lg,16px); background:var(--surface-raised,#f5f5f7); color:var(--ink,#1d1d1f); font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); } .ds-panel strong { font-size:16px; font-weight:600; } .ds-panel p { font-size:12px; color:var(--muted,#626269); }"
+      "refersTo": "album-cover",
+      "description": "Variante sin imagen. Conserva el nombre, la edición y el recuento del catálogo.",
+      "html": "<a class=\"ds-album\" href=\"/collection/?view=albums&amp;album=1\"><span class=\"ds-copy\"><small>Edición 1</small><strong>The First Chapter</strong><span>216 cartas</span></span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></a>",
+      "css": ".ds-album{display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:19px 21px;min-height:146px;border-radius:12px;background:#0b2142;color:#fff9ed;text-decoration:none}.ds-album::before,.ds-album::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit}.ds-album::before{z-index:-1;background:linear-gradient(90deg,#081b38 6%,#081b38e8 30%,#06193680 62%,#091c3822),linear-gradient(0deg,#041124ab,transparent 58%)}.ds-album::after{border:1px solid #e8bb7659;transition:border-color .18s}.ds-copy{display:grid;gap:9px;max-width:73%;text-shadow:0 2px 6px #041226}.ds-copy small{color:#ffdb97;font:600 12px/1.1 var(--font-ui,-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);letter-spacing:.03em}.ds-copy strong{font:600 clamp(21px,1.9vw,28px)/1.02 var(--font-story,\"Crimson Pro\", Georgia, serif);text-wrap:balance}.ds-copy span{color:#e4eeff;font:500 13px/1.3 var(--font-ui,-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif)}.ds-album svg{margin-left:auto;color:#ffdfad;width:21px;height:21px;filter:drop-shadow(0 1px 5px #000)}.ds-album:hover::after{border-color:#ffdc91}.ds-album:focus-visible{outline:2px solid var(--accent,#87f3fa);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-album::after{transition:none;animation:none}}"
+    },
+    {
+      "name": "Copias de la carta",
+      "kind": "custom",
+      "refersTo": "counter",
+      "description": "Control de cantidad de Mi colección, con una copia de ejemplo.",
+      "html": "<div class=\"ds-quantity\" role=\"group\" aria-label=\"Cantidad de Elsa\"><button type=\"button\" aria-label=\"Quitar una copia de Elsa\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path></svg></button><output>1</output><button type=\"button\" aria-label=\"Añadir una copia de Elsa\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button></div>",
+      "css": ".ds-quantity{display:grid;grid-template-columns:1fr minmax(32px,28%) 1fr;height:40px;color:var(--ink,#fff8ed);background:var(--surface,#0a1a34);border-radius:22px;border:1px solid var(--line,#2a4366);overflow:hidden}.ds-quantity button,.ds-quantity output{display:grid;place-items:center}.ds-quantity button{width:100%;height:100%;padding:0;border:0;background:transparent;color:var(--accent,#87f3fa);cursor:pointer}.ds-quantity output{font:600 14px/1 var(--font-ui,-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);border-inline:1px solid var(--line,#2a4366)}.ds-quantity svg{width:18px}.ds-quantity button:hover{background:var(--accent-soft,#0c394f)}.ds-quantity button:focus-visible{outline:2px solid var(--accent,#87f3fa);outline-offset:-3px}.ds-quantity button:active:not(:disabled){transform:scale(.97)}"
+    },
+    {
+      "name": "Cambiar de tema",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "En la cabecera de la aplicación, el sol permite pasar de Nocturna a Claro.",
+      "html": "<button type=\"button\" class=\"ds-theme\" aria-pressed=\"true\" aria-label=\"Cambiar a tema claro\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path></svg></button>",
+      "css": ".ds-theme{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#2a4366);padding:0;background:var(--surface,#0a1a34);color:var(--ink,#fff8ed);cursor:pointer}.ds-theme svg{width:19px;height:19px}.ds-theme:hover{color:var(--accent,#87f3fa);border-color:var(--accent,#87f3fa)}.ds-theme:focus-visible{outline:2px solid var(--accent,#87f3fa);outline-offset:3px}.ds-theme:active:not(:disabled){transform:scale(.97)}"
     }
   ],
   "narrative": {
-    "northStar": "Un espacio claro para tus cartas",
-    "overview": "La web toma la limpieza luminosa de Apple y Ubiquiti como referencia: blanco, gris suave, texto oscuro y amatista discreto. Las cartas reales aportan la riqueza visual; la interfaz deja espacio para verlas y entender la colección.\n\nEste sistema sustituye la anterior hoja de carbón por decisión expresa del propietario del 4 de octubre de 2026. Se aplica a portada, aplicación y privacidad web; Android conserva su estética actual.",
+    "northStar": "Nocturna, el libro de MiTinta",
+    "overview": "Nocturna traslada a la web el cielo, el libro y la gema de la app Android. La pluma dorada identifica MiTinta. El libro aparece al presentar la colección y la gema abre la búsqueda rápida. Las cartas conservan su propio marco y sus colores.\n\nEl espacio cambia con la tarea. La portada deja sitio a la ilustración, el catálogo acerca los datos a cada carta y privacidad mantiene una columna de lectura. El tema claro conserva los mismos controles, posiciones y recorridos.",
     "keyCharacteristics": [
-      "Superficies claras y jerarquía tranquila.",
-      "Cartas y símbolos oficiales como protagonistas.",
-      "Controles coherentes entre colección, catálogo y mazos.",
-      "Tipografía de sistema y cifras tabulares."
+      "Fondo azul noche, texto marfil, detalles dorados y acciones cian.",
+      "Crimson Pro en títulos y totales, tipografía de sistema en controles y datos.",
+      "Cartas a escala, precios tabulares y símbolos oficiales.",
+      "Claro opcional con fondo blanco, detalles ocres y acciones amatista."
     ],
     "rules": [
       {
-        "name": "The Acento discreto Rule",
-        "body": "Usa amatista para acción y estado; el color de las cartas no se extiende al fondo de la interfaz.",
+        "name": "The Acento de acción Rule",
+        "body": "Empareja siempre el fondo de la acción con su color de texto. En Nocturna el texto sobre cian es azul oscuro y en Claro el texto sobre amatista es blanco.",
         "section": "colors"
+      },
+      {
+        "name": "The Cifras alineadas Rule",
+        "body": "Usa cifras tabulares en precios, cantidades y totales para que un cambio de valor no desplace las columnas.",
+        "section": "typography"
+      },
+      {
+        "name": "The Marco de la carta Rule",
+        "body": "Aplica la sombra a la imagen. Deja los datos debajo, sobre el fondo de la página.",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "Do usar cartas reales y símbolos oficiales de Lorcana.",
-      "Do mantener contraste, foco visible y controles cómodos en móvil.",
-      "Do agrupar tareas secundarias y dar espacio al contenido."
+      "Do reutilizar la pluma, el cielo, el libro, la gema y los símbolos oficiales de las tintas según su función.",
+      "Do mantener la edición y el número junto al nombre de la carta y distinguir las copias normales de las foil.",
+      "Do comprobar el foco, el contraste y los controles táctiles en Nocturna y Claro."
     ],
     "donts": [
-      "Usar el selector claro/oscuro con elección persistida; claro predeterminado.",
-      "Don't inventar logo, ilustraciones, testimonios o cifras de producto.",
-      "Don't cambiar el texto legal ni la estética Android dentro de este sistema web."
+      "Don't sustituir la preferencia guardada al volver a la web o cambiar de ruta.",
+      "Don't aplicar el recorte panorámico de una portada de álbum a una carta del catálogo.",
+      "Don't depender solo del color, del movimiento o del paso del puntero para indicar una selección."
     ]
-  },
-  "themeModes": {
-    "default": "light",
-    "storageKey": "mitinta-theme",
-    "darkTokensSource": "shared/tokens.css",
-    "selector": "shared/ThemeToggle.tsx",
-    "bootstrap": "frontend/public/theme.js"
   }
 }

@@ -1,16 +1,17 @@
 (() => {
   const key = 'mitinta-theme';
   const apply = (theme) => {
-    const value = theme === 'dark' ? 'dark' : 'light';
+    const value = theme === 'light' ? 'light' : 'dark';
     document.documentElement.dataset.theme = value;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = value === 'dark' ? '#151518' : '#ffffff';
+    if (meta) meta.content = value === 'dark' ? '#030e24' : '#ffffff';
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
       button.setAttribute('aria-pressed', String(value === 'dark'));
     });
     window.dispatchEvent(new Event('mitinta-theme-change'));
   };
-  try { apply(localStorage.getItem(key)); } catch { apply('light'); }
+  try { apply(localStorage.getItem(key)); } catch { apply('dark'); }
+  document.addEventListener('DOMContentLoaded', () => apply(document.documentElement.dataset.theme), { once: true });
   document.addEventListener('click', event => {
     if (!event.target.closest?.('[data-theme-toggle]')) return;
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';

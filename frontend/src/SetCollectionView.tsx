@@ -1,9 +1,11 @@
+import { useBrowseValue } from './BrowseSession'
+import { coverFor } from '../../shared/albums'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Check, ChevronDown, Copy, Download, Eye, Gem, Search, Sparkles, X } from 'lucide-react'
 import type { CollectionEntry } from './App'
 import { LiquidSetProgress } from './LiquidSetProgress'
-import { CardViewer, type AddCopy, type OwnershipForCard, type ViewerCard } from './CardViewer'
+import { CardViewer, type AddCopy, type OwnershipForCard, type ViewerCard } from './CardDialog'
 import { cardPrice, cardTitle, loadCatalog, type CatalogCard } from './catalog'
 import { CARDMARKET_OPTIONAL_RARITIES, cardmarketWantsChunks, cardmarketWantsText, collectionQuantitiesByPrinting, compareCollectorNumbers, filterCardmarketWants, printingKey, safeSetFileName, type CardFinishQuantities, type CardmarketOptionalRarity } from './setCollection'
 
@@ -11,6 +13,7 @@ type SetStatus = 'all' | 'started' | 'complete' | 'missing'
 type CardStatus = 'owned' | 'missing' | 'all'
 
 type SetProgress = {
+  image: string | null
   code: string
   name: string
   cards: CatalogCard[]
@@ -45,10 +48,10 @@ function setOrder(code: string) {
 export function SetCollectionView({ entries, ownershipForCard, onAddCopy }: { entries: CollectionEntry[]; ownershipForCard: OwnershipForCard; onAddCopy: AddCopy }) {
   const [catalog, setCatalog] = useState<CatalogCard[]>([])
   const [loading, setLoading] = useState(true)
-  const [query, setQuery] = useState('')
-  const [status, setStatus] = useState<SetStatus>('all')
-  const [expanded, setExpanded] = useState<string | null>(null)
-  const [cardStatus, setCardStatus] = useState<CardStatus>('owned')
+  const [query, setQuery] = useBrowseValue('sets-query', '')
+  const [status, setStatus] = useBrowseValue<SetStatus>('sets-status', 'all')
+  const [expanded, setExpanded] = useBrowseValue<string | null>('sets-expanded', null)
+  const [cardStatus, setCardStatus] = useBrowseValue<CardStatus>('sets-cards', 'owned')
   const [exportSetCode, setExportSetCode] = useState<string | null>(null)
   const [exportRarities, setExportRarities] = useState<Set<CardmarketOptionalRarity>>(() => new Set())
   const [copiedList, setCopiedList] = useState<string | null>(null)
@@ -87,7 +90,7 @@ export function SetCollectionView({ entries, ownershipForCard, onAddCopy }: { en
         if (isSpecial(card)) return sum + (ownedIds.has(card.id) ? 1 : 0)
         return sum + Number(normalIds.has(card.id)) + Number(foilIds.has(card.id))
       }, 0)
-      return { code, name: cards[0]?.set_name ?? code, cards: [...cards].sort(compareCollectorNumbers), ownedIds, normalIds, foilIds, quantities, masterOwned, masterTotal }
+      return { code, image: coverFor(code, cards), name: cards[0]?.set_name ?? code, cards: [...cards].sort(compareCollectorNumbers), ownedIds, normalIds, foilIds, quantities, masterOwned, masterTotal }
     }).sort((a, b) => setOrder(a.code) - setOrder(b.code) || a.code.localeCompare(b.code))
   }, [catalog, entries])
 
@@ -152,12 +155,12 @@ export function SetCollectionView({ entries, ownershipForCard, onAddCopy }: { en
 
   if (loading) return <div className="sets-loading"><Sparkles className="pulse" /><span>Ordenando tus álbumes…</span></div>
 
-  return <section className="sets-view" aria-label="Progreso por sets">
+  return <section className="sets-view" aria-label="Progreso por edición">
     <header className="sets-toolbar">
-      <label><Search aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar set" /></label>
+      <label><Search aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Buscar en mis ediciones" placeholder="Buscar edición" onKeyDown={event => { if (event.key === 'Escape') setQuery('') }} /></label>
       <div role="group" aria-label="Filtrar sets">
-        {([['all', 'Todos'], ['started', 'Empezados'], ['missing', 'Con faltantes'], ['complete', 'Completos']] as const).map(([value, label]) =>
-          <button key={value} className={status === value ? 'active' : ''} onClick={() => setStatus(value)}>{label}</button>,
+        {([['all', 'Todos'], ['started', 'En curso'], ['missing', 'Me faltan'], ['complete', 'Completos']] as const).map(([value, label]) =>
+          <button key={value} className={status === value ? 'active' : ''} aria-pressed={status === value} onClick={() => setStatus(value)}>{label}</button>,
         )}
       </div>
     </header>
@@ -174,7 +177,7 @@ export function SetCollectionView({ entries, ownershipForCard, onAddCopy }: { en
         const isExpanded = expanded === set.code
         return <article className={`set-row${isExpanded ? ' expanded' : ''}`} key={set.code}>
           <button className="set-summary" onClick={() => setExpanded(isExpanded ? null : set.code)} aria-expanded={isExpanded}>
-            <span className="set-index">{set.code}</span>
+            <span className="set-index">{set.image && <img src={set.image} alt="" loading="lazy" />}<span>{set.code}</span></span>
             <span className="set-identity"><strong>{set.name}</strong><small>{set.ownedIds.size ? `${set.ownedIds.size} de ${set.cards.length} cartas` : 'Sin empezar'}</small></span>
             <LiquidSetProgress value={basePercent} label="Colección" variant="primary" phase={index} />
             <LiquidSetProgress value={masterPercent} label="Master set" variant="master" phase={index + 3} />
@@ -230,7 +233,7 @@ export function SetCollectionView({ entries, ownershipForCard, onAddCopy }: { en
         </article>
       })}
     </div>
-    {visibleSets.length === 0 && <div className="sets-empty"><Sparkles /><h2>No hay sets con ese filtro</h2><p>Prueba otra búsqueda o cambia el estado.</p></div>}
+    {visibleSets.length === 0 && <div className="sets-empty"><Sparkles /><h2>No hay ediciones con ese filtro</h2><p>Prueba otra búsqueda o cambia el estado.</p></div>}
     {selectedCard && <CardViewer card={selectedCard} canToggleFoil ownershipForCard={ownershipForCard} onAddCopy={onAddCopy} onClose={() => setSelectedCard(null)} />}
   </section>
 }

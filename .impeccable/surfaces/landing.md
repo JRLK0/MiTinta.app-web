@@ -2,25 +2,32 @@
 version: 1
 slug: "landing"
 primary_target: "landing"
-related_targets: ["index.html"]
+related_targets: ["index.html", "landing/Landing.tsx", "landing/landing.css"]
 ---
 
 ## Scope
-Portada pública de MiTinta (`/`), modo Persuade. Coleccionista hispanohablante que consulta colección, faltantes o próximo mazo. Acción principal: abrir `/collection/`, donde están acceso y registro. `/privacy/` conserva el texto legal.
+
+Portada pública de MiTinta (`/`), modo Persuade. El visitante puede buscar una carta, abrir un álbum o entrar en Mi colección. El trabajo se hace directamente en la web y se comprueba con capturas reales de escritorio y móvil. La aplicación (`/collection/`) y la política (`/privacy/`) comparten identidad y preferencia de tema.
 
 ## Direction contract
-THESIS: Un espacio claro para tus cartas: la interfaz luminosa se aparta y las cartas reales explican el producto.
-OWN-WORLD: Blanco, gris suave, texto oscuro y amatista discreto; tipografía de sistema, cifras tabulares, esquinas suaves y profundidad contenida. Sustituye expresamente la antigua hoja de carbón. Selector claro/oscuro discreto con elección persistida; claro predeterminado.
-STORY: Ver una colección realista, entender sets, catálogo y mazos, conocer el vínculo con Android y abrir la colección.
-FIRST VIEWPORT: Cabecera sencilla con símbolo oficial amatista y MiTinta, navegación y acceso a colección. Titular breve centrado, descripción, acción principal y enlace a funciones. Seis cartas reales de Lorcast con nombre, versión, tinta oficial y copias; ejemplo identificado. Seis columnas en escritorio y tres en móvil.
-FORM: Funciones espaciosas en filas alternas de texto y demostración: sets, catálogo y lista de mazo. Apiladas en móvil. Bloque gris suave para Android y cierre con acción a colección. Sin formulario de correo en portada.
-FINISH: Revisar escritorio y móvil, contraste, teclado y reducción de movimiento. Mantener DESIGN.md y sidecar coherentes; registrar procedencia de recursos.
+
+THESIS: El libro de Android se abre en la web. El coleccionista puede buscar una carta desde la primera pantalla sin pasar por un formulario de registro.
+
+OWN-WORLD: Nocturna combina cielo azul profundo, títulos en Crimson Pro, marfil y oro, acciones cian, pluma y libro iluminado. Claro conserva la composición con fondos blancos y acciones amatista.
+
+STORY: Buscar una carta o explorar las seis tintas, abrir la ficha, recorrer los álbumes por edición y ver cómo se escanea en Android. La descarga conduce a Google Play.
+
+FIRST VIEWPORT: Cabecera con marca, navegación, tema y Mi colección. A la izquierda, «Tu colección de Lorcana», buscador y accesos. A la derecha, tres cartas en abanico sobre el libro, seis tintas y nombre de la carta central. En móvil, el buscador precede al libro.
+
+FORM: El usuario eligió directamente el boceto 1, Nocturna de Android, primero de tres. No se usó clave aleatoria porque la selección fue explícita. Aprobó «Nocturna como la app, con claro opcional» y «Directamente en la web y con capturas reales».
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 ## Guardrails
-- Android: “Próximamente en Google Play”, sin enlace de tienda ni APK.
-- Aviso de herramienta no oficial visible en el pie.
-- Colecciones y listas identificadas como ejemplos; sin usuarios, valoraciones, testimonios ni precios inventados.
-- Cartas reales: URLs `https://cards.lorcast.io/card/digital/full/{id}.jpg` declaradas en Landing.tsx. Símbolos oficiales locales: `frontend/public/ink-icons/` y `frontend/public/rarity-icons/`. Sin imágenes generadas ni nuevo logo.
-- La app usa el mundo claro con mayor densidad. Funciones existentes, rutas y shader foil se conservan. Android queda fuera del rediseño.
 
-Tema oscuro: utiliza las mismas superficies y componentes con tokens de `shared/tokens.css`; el selector guarda la elección localmente y la aplica antes del primer render mediante `theme.js`.
+- Implementación en código. La vista pública abre el catálogo con `?view=catalog&q=…`. Elegir una tinta o una carta lateral cambia el centro del abanico. La carta central y su nombre abren la ficha correspondiente. La selección inicial es Amatista.
+- El carrusel enlaza cada portada con su álbum. En móvil permite deslizar y conserva «Ver todos». La sección Android incluye el vídeo a petición, su aviso de datos de prueba y la [ficha de Google Play](https://play.google.com/store/apps/details?id=com.jorge.lorcanalector).
+- La primera visita abre Nocturna. `theme.js` aplica el valor guardado de `mitinta-theme` antes de pintar la página y comparte la elección con la aplicación y la política.
+- Mantener visibles el aviso de no afiliación, la procedencia de las imágenes y el carácter orientativo de los precios. Conservar los créditos desplegables y el acceso a privacidad. No añadir testimonios ni métricas sin evidencia.
+- Reutilizar el cielo y el libro de Android de `shared/art/`, las imágenes de Lorcast declaradas en `Landing.tsx` y los símbolos oficiales de `frontend/public/ink-icons/`. Conservar la procedencia de la grabación en emulador y del fotograma de `landing/escaner.webp`.
+- Revisar navegación por teclado, menú compacto, búsqueda, cambio de tinta, contraste y reducción de movimiento en ambos temas. Las capturas privadas de revisión se hacen con datos de ejemplo y se mantienen fuera del sitio público.
